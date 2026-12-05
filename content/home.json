@@ -31,7 +31,7 @@
         },
         {
           "title": "Download the MP3",
-          "body": "Export the finished beat as an MP3, free, and it is yours to build a song on. What the license covers is in the questions below."
+          "body": "Export the finished beat as a 60-second stereo MP3, free, and it is yours to build a song on. What the license covers is in the questions below."
         }
       ]
     },
@@ -43,6 +43,18 @@
         {
           "title": "Trap beat",
           "body": "Rolling hi-hats, hard-hitting snare placement and sliding 808 bass built for hard, fast rap flows."
+        },
+        {
+          "title": "Drill",
+          "body": "Sparse drums and sliding 808s at a driving 140–150 BPM, the pocket UK and New York drill flows are written on."
+        },
+        {
+          "title": "House",
+          "body": "Four-on-the-floor kick, driving bass and bright chords at 120–128 BPM for hooks, choruses and dance cuts."
+        },
+        {
+          "title": "Lo-Fi Hip-Hop",
+          "body": "Soft, dusty drums around 80 BPM with a relaxed swing — the classic beat to write to in the evening."
         }
       ]
     },
@@ -57,7 +69,7 @@
         },
         {
           "title": "Rules-based, not a cloud model",
-          "body": "Beats are composed by an engine running on your device, not by a cloud deep-learning model. That is why it is free and instant, and why we say so plainly."
+          "body": "Beats are composed by a music engine running on your device, not by a cloud deep-learning model. That is why it is free, instant and works offline, and why we say so plainly."
         }
       ]
     },
@@ -85,7 +97,9 @@
               "Hard, rolling hi-hats"
             ],
             "status": "working",
-            "recordKey": "bpm-trap"
+            "recordKey": "bpm-trap",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://site.example/"
           },
           {
             "cells": [
@@ -94,16 +108,20 @@
               "Sliding 808s, sparse drums"
             ],
             "status": "working",
-            "recordKey": "bpm-drill"
+            "recordKey": "bpm-drill",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://site.example/"
           },
           {
             "cells": [
-              "Boom bap",
-              "85–100",
-              "Dusty, head-nodding breaks"
+              "House",
+              "120–128",
+              "Four-on-the-floor, driving bass"
             ],
             "status": "working",
-            "recordKey": "bpm-boombap"
+            "recordKey": "bpm-house",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://site.example/"
           },
           {
             "cells": [
@@ -112,18 +130,12 @@
               "Soft, relaxed, dusty"
             ],
             "status": "working",
-            "recordKey": "bpm-lofi"
-          },
-          {
-            "cells": [
-              "R&B",
-              "60–100",
-              "Smooth chords, slow groove"
-            ],
-            "status": "working",
-            "recordKey": "bpm-rnb"
+            "recordKey": "bpm-lofi",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://site.example/"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-05"
       }
     },
     {
@@ -145,7 +157,7 @@
         },
         {
           "title": "Test a new style",
-          "body": "Try a style you have never rapped on. A drill pattern at 145 BPM behaves nothing like a boom bap break, and the fastest way to learn that is to rap over both."
+          "body": "Try a style you have never rapped on. A drill pattern at 145 BPM behaves nothing like a house groove at 124, and the fastest way to learn that is to rap over both."
         }
       ]
     },
@@ -176,7 +188,7 @@
   "faq": [
     {
       "question": "Is every render different?",
-      "answer": "Yes. The engine draws a fresh pattern set on every pass, so pressing play again hands you a new take on the same style and tempo. Keep the take that fits your flow and download it."
+      "answer": "Not exactly: the engine is deterministic. The same style, mood and BPM always build the same beat, so you can note your settings and come back to the same take. For a different result, change any one of the three settings — even one BPM step gives you a new take."
     },
     {
       "question": "Can I release songs on Spotify and Apple Music?",
@@ -192,7 +204,7 @@
     },
     {
       "question": "Something in a beat sounds off. What do I do?",
-      "answer": "Regenerate first: a fresh render usually fixes it. If a result keeps looking wrong, describe the settings and what you expected through the form on the [contact page](/contact/) and we will look into it."
+      "answer": "Change one setting slightly — a small BPM step or the other mood — and the engine composes a different beat. If a result keeps sounding wrong, describe the settings and what you expected through the form on the [contact page](/contact/) and we will look into it."
     }
   ],
   "schema": {

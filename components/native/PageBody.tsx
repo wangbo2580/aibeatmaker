@@ -49,19 +49,16 @@ export function PageBody({ content }: { content: PageContent }): ReactNode {
             <h2 id={`${section.id}-h`}>{section.title}</h2>
             <SectionBody section={section} />
             {section.steps ? (
-              <div className="stepgrid">
-                {section.steps.map((step, i) => (
-                  <div key={step.title} className="step">
-                    <span className="step-num" aria-hidden="true">
-                      {i + 1}
-                    </span>
+              <ol className="stepgrid">
+                {section.steps.map((step) => (
+                  <li key={step.title} className="step">
                     <h3>{step.title}</h3>
                     <p>
                       <MdText text={step.body} />
                     </p>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ol>
             ) : null}
             {section.items ? (
               <div className="pointgrid">
@@ -100,12 +97,6 @@ export function PageBody({ content }: { content: PageContent }): ReactNode {
                     </tbody>
                   </table>
                 </div>
-                {section.table.lastCheckedAt ? (
-                  <p className="table-checked">
-                    Checked{" "}
-                    <time dateTime={section.table.lastCheckedAt}>{section.table.lastCheckedAt}</time>
-                  </p>
-                ) : null}
               </>
             ) : null}
             {section.id === "faq" && content.faq ? (

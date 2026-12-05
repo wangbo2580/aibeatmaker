@@ -80,7 +80,11 @@ async function handleAuth(path, request, env) {
     return json({ ok: true }, 200, { "set-cookie": `${SESSION_COOKIE}=; path=/; max-age=0; httponly; secure; samesite=lax` });
   }
   if (path === "/api/auth/google/start") {
-    if (!authConfigured(env)) return json({ error: "google_auth_not_configured" }, 409);
+    if (!authConfigured(env)) {
+      // No Google client on this Worker yet: send the visitor to the site's
+      // own page that says so, never a raw JSON error.
+      return Response.redirect(`${siteOrigin(request, env)}/`, 302);
+    }
     if (rateLimited(`auth:${clientIp(request)}`, 20, 60_000)) return json({ error: "rate_limited" }, 429);
     const origin = siteOrigin(request, env);
     const params = new URLSearchParams({
@@ -253,6 +257,22 @@ export async function handleApi(request, env) {
   if (path.startsWith("/api/auth/")) return handleAuth(path, request, env);
   if (path.startsWith("/api/pay/")) return handlePay(path, request, env, user);
   if (path.startsWith("/api/projects")) return handleProjects(path, request, env, user);
+  if (path === "/api/_site/events" && request.method === "POST") {
+    if (rateLimited(`events:${clientIp(request)}`, 120, 60_000)) return json({ error: "rate_limited" }, 429);
+    let body = null;
+    try { body = await request.json(); } catch { return json({ error: "bad_json" }, 400); }
+    const name = typeof body?.name === "string" ? body.name : "";
+    // The four funnel names ShipSite writes itself are reserved: a browser
+    // row carrying one (or an evs_ id) is refused with 400.
+    const RESERVED = new Set(["paywall_shown", "cta_click", "price_view", "first_paid_use", "checkout_completed"]);
+    if (!name || RESERVED.has(name)) return json({ error: "bad_name" }, 400);
+    if (typeof body?.id === "string" && body.id.startsWith("evs_")) return json({ error: "reserved_id" }, 400);
+    const id = `evt_${crypto.randomUUID()}`;
+    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, at) VALUES (?, ?, ?, ?, ?)")
+      .bind(id, name, String(body?.path ?? "").slice(0, 200), JSON.stringify(body?.props ?? {}), new Date().toISOString())
+      .run();
+    return json({ ok: true }, 200);
+  }
   if (path === "/api/_site/contact" && request.method === "POST") {
     if (rateLimited(`contact:${clientIp(request)}`, 5, 3600_000)) return json({ error: "rate_limited" }, 429);
     return handleContact(request, env);

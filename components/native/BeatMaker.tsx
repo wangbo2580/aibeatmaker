@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
+import { track, newAttempt } from "@/lib/track";
 
 // The beat maker: a rules engine that composes a 60-second beat with the Web
 // Audio API, entirely in the visitor's browser. No upload, no sign-up, no
@@ -342,6 +343,9 @@ export default function BeatMaker({ strings }: { strings: UiStrings }) {
       setPhase("working");
       setProgress(4);
       setStatus(t.bayWorking);
+      const attempt = newAttempt();
+      const startedAt = Date.now();
+      track("task_start", { attempt_id: attempt, style: nextStyle, mood: nextMood, bpm: nextBpm });
       const timer = setInterval(() => setProgress((p) => Math.min(88, p + 6)), 140);
       try {
         const res = await renderBeat(nextStyle, nextMood, nextBpm, (s) => setStage(s));
@@ -350,10 +354,21 @@ export default function BeatMaker({ strings }: { strings: UiStrings }) {
         setResult(res);
         setPhase("done");
         setStatus(t.bayReady);
+        track("task_complete", { attempt_id: attempt });
+        track("tool_job", {
+          attempt_id: attempt,
+          outcome: "ok",
+          reason: "",
+          ms: Date.now() - startedAt,
+          lane: "browser",
+          dur_s: Math.round(res.duration),
+          fmt: "wav+mp3",
+        });
       } catch {
         clearInterval(timer);
         setPhase("ready");
         setStatus(t.errorRender);
+        track("task_error", { attempt_id: attempt, reason: "render_failed" });
       }
     },
     [style, mood, bpm, t, stopPlayback],
@@ -402,7 +417,7 @@ export default function BeatMaker({ strings }: { strings: UiStrings }) {
   const styleLabel = STYLES.find((s) => s.value === style)?.label ?? style;
 
   return (
-    <div className="tool" id="beat-maker-tool" data-tool="beat-maker" data-state={phase}>
+    <div className="tool" id="beat-maker-tool" data-tool="beat-maker" data-capability="beat-maker" data-operation="generate" data-state={phase}>
       <form
         className="controls"
         data-tool-input=""
@@ -414,7 +429,7 @@ export default function BeatMaker({ strings }: { strings: UiStrings }) {
       >
         <div className="field">
           <label htmlFor="bm-style">{t.styleLabel}</label>
-          <select id="bm-style" value={style} onChange={(e) => setStyle(e.target.value)}>
+          <select id="bm-style" data-tool-input="style" value={style} onChange={(e) => setStyle(e.target.value)}>
             {STYLES.map((s) => (
               <option key={s.value} value={s.value}>
                 {s.label}
@@ -424,7 +439,7 @@ export default function BeatMaker({ strings }: { strings: UiStrings }) {
         </div>
         <div className="field">
           <label htmlFor="bm-mood">{t.moodLabel}</label>
-          <select id="bm-mood" value={mood} onChange={(e) => setMood(e.target.value)}>
+          <select id="bm-mood" data-tool-input="mood" value={mood} onChange={(e) => setMood(e.target.value)}>
             {MOODS.map((m) => (
               <option key={m.value} value={m.value}>
                 {m.label}
@@ -442,6 +457,7 @@ export default function BeatMaker({ strings }: { strings: UiStrings }) {
           <input
             type="range"
             id="bm-bpm"
+            data-tool-input="bpm"
             min={70}
             max={170}
             step={1}
@@ -455,13 +471,12 @@ export default function BeatMaker({ strings }: { strings: UiStrings }) {
           className="generate"
           data-tool-primary="true"
           aria-busy={working}
-          aria-disabled={phase === "ready" && !result ? true : undefined}
-          data-ready={phase === "ready" && !result ? "not-yet" : "yes"}
+          data-ready={working ? "working" : "yes"}
           onClick={() => {
             if (!working) void generate();
           }}
         >
-          {working ? t.generateWorking : phase === "ready" && !result ? t.generateNotReady : t.generate}
+          {working ? t.generateWorking : t.generate}
         </button>
         <p className="trust">{t.trustLine}</p>
         <p className="examples">

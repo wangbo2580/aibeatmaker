@@ -8,11 +8,11 @@
     {
       "id": "your-beats",
       "title": "The beats you generate",
-      "body": "When you make a beat online with Aibeatmaker, the audio you export is yours. Use it as royalty free beats in your own music: a hip hop beat under your vocals, a drill beat for your release, or any other project. Commercial use is allowed on every plan, including the free tier, and no attribution is required.",
+      "body": "When you make a beat online with Aibeatmaker, the audio you export is yours. Use it as royalty free beats in your own music: a trap beat under your vocals, a house track for your release, a lo-fi loop for a video, or any other project. Commercial use is allowed on every plan, including the free tier, and no attribution is required.",
       "items": [
         {
           "title": "What we do not promise",
-          "body": "Because styles and moods can overlap, two people may generate beats that sound similar. The output is generated for you on your device; we do not guarantee it is a unique recording that no one else can produce."
+          "body": "The maker is a deterministic instrument: the same style, mood and BPM always build the same beat, so two people who happen to pick the same three settings will get the same recording. We do not guarantee your export is a unique recording no one else can produce."
         },
         {
           "title": "Source material is your responsibility",
@@ -23,7 +23,7 @@
     {
       "id": "plans",
       "title": "Plans and billing",
-      "body": "Each plan's price, limits and included formats are listed on the pricing page. Monthly plans renew until you cancel, and yearly plans renew once a year; cancelling stops the next charge but does not refund time already billed. See our refund policy for how refunds are handled."
+      "body": "Each plan's price, limits and included formats are listed on the pricing page. The free plan's beats run about 60 seconds and download as MP3; the paid tiers add WAV, stems, longer beats, more variants per render and saved projects. Monthly plans renew until you cancel, and yearly plans renew once a year; cancelling stops the next charge but does not refund time already billed. See our refund policy for how refunds are handled."
     },
     {
       "id": "acceptable-use",

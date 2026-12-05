@@ -19,19 +19,19 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Two paid tiers, each with a yearly option that works out about 17% cheaper than paying monthly.",
+      "body": "Two paid tiers, each with a yearly option that works out about 17% cheaper than paying monthly. Everything the plans add is about depth and keeping your work: the free tier already carries the commercial license.",
       "items": [
         {
           "title": "Free – $0",
-          "body": "For trying the site before you commit. Generate and preview beats in your browser with no sign-up. Download your beat as an MP3 up to 60 seconds, with a commercial license for Spotify, Apple Music and other streaming platforms. Regenerate and tweak as much as you need."
+          "body": "Start here, no sign-up. Pick a style (Trap, House, Lo-Fi Hip-Hop or Drill), a mood and a BPM, generate, and hear your beat in the browser right away. Download the MP3 up to 60 seconds and release it on Spotify, Apple Music or anywhere else — the commercial license is part of the free tier, not a trial. Regenerate and tweak as much as you need."
         },
         {
           "title": "Pro – $9/month (or $90/year)",
-          "body": "For artists who are writing songs and mixing. Everything in Free, plus: WAV download and separate stem tracks for mixing, beats up to 3 minutes, 5 style variants per render, and 20 saved projects you can reopen and re-render. Yearly billing is $90, about $7.50 a month."
+          "body": "For artists who are writing songs and mixing. Everything in Free, plus: WAV download and separate stem tracks you can drop into your DAW, 5 style variants per render so you can pick the take that lands, and 20 saved projects you can reopen and re-render. Yearly billing is $90, about $7.50 a month."
         },
         {
           "title": "Studio – $19/month (or $190/year)",
-          "body": "For artists producing many records. Everything in Pro, plus: beats up to 5 minutes, 10 style variants per render, and 100 saved projects. Yearly billing is $190, about $15.83 a month."
+          "body": "For artists producing many records. Everything in Pro, plus: 10 style variants per render, and 100 saved projects. Yearly billing is $190, about $15.83 a month."
         }
       ],
       "table": {
@@ -51,7 +51,9 @@
               "17% vs monthly"
             ],
             "status": "working",
-            "recordKey": "pro-annual"
+            "recordKey": "pro-annual",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://site.example/pricing/"
           },
           {
             "cells": [
@@ -61,21 +63,18 @@
               "17% vs monthly"
             ],
             "status": "working",
-            "recordKey": "studio-annual"
+            "recordKey": "studio-annual",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://site.example/pricing/"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-05"
       }
     },
     {
       "id": "comparison",
       "title": "What each plan unlocks",
-      "body": "One row per difference between the plans.",
-      "items": [
-        {
-          "title": "Recommended: Pro",
-          "body": "Pro is the best entry value: it costs less than comparable plans from [Suno](https://suno.com/pricing) ($10 a month, read 2026-12-05) and [SOUNDRAW](https://soundraw.io/pricing) ($16.99 a month, read 2026-12-05), while adding WAV and stem exports those entry plans gate behind higher tiers."
-        }
-      ],
+      "body": "One row per difference between the plans. Everything else — the four styles, the mood and BPM controls, instant in-browser playback and the commercial license — is the same on every tier.",
       "table": {
         "caption": "Plan comparison",
         "columns": [
@@ -93,7 +92,9 @@
               "$19/month"
             ],
             "status": "working",
-            "recordKey": "cmp-price"
+            "recordKey": "cmp-price",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://site.example/pricing/"
           },
           {
             "cells": [
@@ -103,7 +104,9 @@
               "$190/year"
             ],
             "status": "working",
-            "recordKey": "cmp-yearly"
+            "recordKey": "cmp-yearly",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://site.example/pricing/"
           },
           {
             "cells": [
@@ -113,7 +116,9 @@
               "5 minutes"
             ],
             "status": "working",
-            "recordKey": "cmp-length"
+            "recordKey": "cmp-length",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://site.example/pricing/"
           },
           {
             "cells": [
@@ -123,7 +128,9 @@
               "MP3, WAV, stems"
             ],
             "status": "working",
-            "recordKey": "cmp-formats"
+            "recordKey": "cmp-formats",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://site.example/pricing/"
           },
           {
             "cells": [
@@ -133,7 +140,9 @@
               "10"
             ],
             "status": "working",
-            "recordKey": "cmp-variants"
+            "recordKey": "cmp-variants",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://site.example/pricing/"
           },
           {
             "cells": [
@@ -143,7 +152,9 @@
               "100"
             ],
             "status": "working",
-            "recordKey": "cmp-projects"
+            "recordKey": "cmp-projects",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://site.example/pricing/"
           },
           {
             "cells": [
@@ -153,10 +164,19 @@
               "Included"
             ],
             "status": "working",
-            "recordKey": "cmp-license"
+            "recordKey": "cmp-license",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://site.example/pricing/"
           }
-        ]
-      }
+        ],
+        "lastCheckedAt": "2026-12-05"
+      },
+      "items": [
+        {
+          "title": "Recommended: Pro",
+          "body": "At $9 a month, Pro costs less than comparable plans from [Suno](https://suno.com/pricing) ($10 a month, read 2026-12-05) and [SOUNDRAW](https://soundraw.io/pricing) ($16.99 a month, read 2026-12-05), while adding WAV and stem exports those entry plans gate behind higher tiers."
+        }
+      ]
     },
     {
       "id": "faq",
@@ -167,23 +187,23 @@
   "faq": [
     {
       "question": "Can I cancel my subscription?",
-      "answer": "Yes, anytime. Your plan stays active until the end of the period you already paid for, then it does not renew. Beats you exported remain yours under their commercial license."
+      "answer": "Yes, anytime, from the payment provider's own account page — no email, no waiting period. You keep access until the end of the period you paid for, and nothing you already downloaded stops working."
     },
     {
       "question": "How do refunds work?",
-      "answer": "Refunds follow the [refund policy](/refund/): if a plan does not work for you, write through the [contact page](/contact/) shortly after purchase and we will make it right. Yearly plans can be refunded within the first 14 days."
+      "answer": "Our refund policy covers a 14-day window on first purchases. If a paid plan does not do what you needed, write to us through the contact page and we make it right. The full rules are on the refund page."
     },
     {
       "question": "Do I need an account to use the free plan?",
-      "answer": "No. The free plan runs without sign-up: open the site, make a beat and download the MP3. An account is only created when you buy a paid plan, because saved projects have to live somewhere."
+      "answer": "No. The free tier runs entirely without sign-up: open the page, pick a style, mood and BPM, and generate. Paid plans need an account only so your saved projects can follow you."
     },
     {
       "question": "How do payments run?",
-      "answer": "Checkout is handled by our payment provider with card payment. Prices are in US dollars and shown before you confirm. Subscriptions renew at the same price until you cancel, on the terms in the [terms of service](/terms/)."
+      "answer": "Paid plans are billed monthly or yearly through our payment provider, and the checkout page shows the exact price before you confirm. The free plan carries no payment of any kind. When paid plans open for checkout, the purchase runs through the payment provider and you can cancel from their account page at any time."
     },
     {
       "question": "Is the commercial license the same on every plan?",
-      "answer": "Yes. Free, Pro and Studio all include the commercial license for releasing tracks on streaming platforms and selling your songs. The paid plans change formats, length, variants and saved projects, never the license."
+      "answer": "Yes. Every tier, including Free, ships beats with a commercial license covering streaming platforms, videos and paid advertising. The paid plans add longer beats, WAV and stems, more variants and saved projects — not stricter terms."
     }
   ],
   "schema": {

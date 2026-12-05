@@ -6,44 +6,44 @@
   "ctas": [],
   "sections": [
     {
+      "body": "Using the free beat maker needs no account and no sign-up, so there is nothing to collect while you work. You pick a style (trap, house, lo-fi or drill), a mood and a tempo on the slider; the beat is built and played back on your own device and is not sent to us or anyone else.",
       "id": "what-we-collect",
-      "title": "What we collect",
-      "body": "Using the free beat maker needs no account and no sign-up, so there is nothing to collect while you work. Your style, BPM and mood choices and the drum pattern you generate are processed on your own device and are not sent to us or anyone else.",
       "items": [
         {
-          "title": "Beats you export",
-          "body": "Exported audio files are created and downloaded on your device. We never receive a copy and cannot recover one for you."
+          "body": "Exported audio files are created and downloaded on your device. We never receive a copy and cannot recover one for you.",
+          "title": "Beats you export"
         },
         {
-          "title": "Payments",
-          "body": "Paid plans are billed through Stripe. We never see or store your card details; Stripe handles the payment and shares only the records needed to confirm your plan."
+          "body": "Paid plans are billed through Stripe. We never see or store your card details; Stripe handles the payment and shares only the records needed to confirm your plan.",
+          "title": "Payments"
         }
-      ]
+      ],
+      "title": "What we collect"
     },
     {
+      "body": "When you write through the form on our contact page, we keep your message and the address you give so we can reply. We use it for nothing else and delete it once your question is resolved.",
       "id": "contact-messages",
-      "title": "Messages you send us",
-      "body": "When you write through the form on our contact page, we keep your message and the address you give so we can reply. We use it for nothing else and delete it once your question is resolved."
+      "title": "Messages you send us"
     },
     {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as the style, tempo and mood you picked) to keep the tool working; the beat itself never leaves your browser, and no audio you make or record here is transmitted or stored by us."
-    },
-    {
+      "body": "Only the payment processor named above receives anything connected to a purchase, and only what billing requires. We do not sell or trade data, and we run no advertising trackers.",
       "id": "sharing",
-      "title": "Who we share data with",
-      "body": "Only the payment processor named above receives anything connected to a purchase, and only what billing requires. We do not sell or trade data, and we run no advertising trackers."
+      "title": "Who we share data with"
     },
     {
+      "body": "You can ask what we hold, correct it or have it deleted by writing through the contact form. Payment records we cannot delete ourselves are covered by Stripe's own records, which follow Stripe's retention policy.",
       "id": "your-rights",
-      "title": "Your choices and requests",
-      "body": "You can ask what we hold, correct it or have it deleted by writing through the contact form. Payment records we cannot delete ourselves are covered by Stripe's own records, which follow Stripe's retention policy."
+      "title": "Your choices and requests"
     },
     {
+      "body": "If the way we handle data changes, we will update this page. The date at the bottom shows the last revision.",
       "id": "changes",
-      "title": "Changes to this policy",
-      "body": "If the way we handle data changes, we will update this page. The date at the bottom shows the last revision."
+      "title": "Changes to this policy"
+    },
+    {
+      "body": "Processing that runs on your device uploads no file and no audio. The site keeps no record of your beats: nothing about the style, tempo or mood you pick is stored on our servers, and no audio you make here is transmitted or stored by us.",
+      "id": "your-files",
+      "title": "Your Files"
     }
   ],
   "schema": {

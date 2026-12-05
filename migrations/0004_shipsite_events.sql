@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS shipsite_events (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  path TEXT NOT NULL DEFAULT '',
+  props TEXT NOT NULL DEFAULT '{}',
+  at TEXT NOT NULL
+);

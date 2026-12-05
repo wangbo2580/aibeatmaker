@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { normalizeRoutePath } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
+import Analytics from "@/components/site/Analytics";
 
 // The site's own chrome. Every top-level page the site publishes must be
 // reachable from this header or this footer; the platform adds no links of
@@ -25,6 +26,7 @@ export function SiteHeader({
   const current = normalizeRoutePath(path ?? currentPath ?? pathname ?? "/");
   return (
     <header className="site-header">
+      <Analytics />
       <div className="wrap header-row">
         <Link href="/" className="mark" aria-label={`${config.brandName} home`}>
           <img src={config.brandLogo ?? "/brand/logo.svg"} alt="" width={28} height={28} />

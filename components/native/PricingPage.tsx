@@ -26,7 +26,7 @@ export default function PricingPage({ content, config }: { content: PageContent;
             </p>
           </div>
         </section>
-        <section id="plans" className="ss-section" aria-label="Plans">
+        <section className="ss-section" aria-label="Plans">
           <div className="wrap">
             <PricingTiers
               strings={t}

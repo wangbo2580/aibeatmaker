@@ -125,8 +125,11 @@ export default {
     const { handleApi } = await import("./backend/api.mjs");
     const apiResponse = await handleApi(request, env);
     if (apiResponse) {
-      if (robotsTag) apiResponse.headers.set("X-Robots-Tag", robotsTag);
-      return apiResponse;
+      // A Response.redirect()'s headers are immutable: copy them into a new
+      // Response so the noindex tag can be added (google/start 302, 500).
+      const apiHeaders = new Headers(apiResponse.headers);
+      if (robotsTag) apiHeaders.set("X-Robots-Tag", robotsTag);
+      return new Response(apiResponse.body, { status: apiResponse.status, headers: apiHeaders });
     }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);

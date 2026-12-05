@@ -13,7 +13,7 @@ import { siteConfig, isPreviewDeployment } from "@/lib/site-config";
 export const metadata: Metadata = {
   title: {
     default: siteConfig.title,
-    template: `%s – ${siteConfig.brandName}`,
+    template: "%s",
   },
   description: siteConfig.description,
   ...(isPreviewDeployment() ? { robots: { index: false, follow: false } } : {}),
