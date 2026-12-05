@@ -997,4 +997,10 @@ a {
   .playerrow .play {
     flex: 1 1 100%;
   }
+  /* One stacked group, one width: the export control shares the play
+     button's full column, its label centred like the button's. */
+  .playerrow .download {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
 }
