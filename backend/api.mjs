@@ -264,7 +264,16 @@ export async function handleApi(request, env) {
     const name = typeof body?.name === "string" ? body.name : "";
     // The four funnel names ShipSite writes itself are reserved: a browser
     // row carrying one (or an evs_ id) is refused with 400.
-    const RESERVED = new Set(["paywall_shown", "cta_click", "price_view", "first_paid_use", "checkout_completed"]);
+    const RESERVED = new Set([
+    "paywall_shown",
+    "cta_click",
+    "price_view",
+    "first_paid_use",
+    "purchase",
+    "refund",
+    "checkout_started",
+    "checkout_completed",
+  ]);
     if (!name || RESERVED.has(name)) return json({ error: "bad_name" }, 400);
     if (typeof body?.id === "string" && body.id.startsWith("evs_")) return json({ error: "reserved_id" }, 400);
     const id = `evt_${crypto.randomUUID()}`;

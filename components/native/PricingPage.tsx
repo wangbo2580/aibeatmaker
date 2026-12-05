@@ -11,6 +11,10 @@ export default function PricingPage({ content, config }: { content: PageContent;
   const plans = content.sections.find((s) => s.id === "plans");
   const pick = (title: string) =>
     plans?.items?.find((i) => i.title === title)?.body.split("; ").map((s) => s.replace(/\.$/, "")) ?? [];
+  const body = {
+    ...content,
+    sections: content.sections.filter((s) => s.id !== plans?.id),
+  };
   return (
     <>
       <a className="skip" href="#main">
@@ -26,8 +30,9 @@ export default function PricingPage({ content, config }: { content: PageContent;
             </p>
           </div>
         </section>
-        <section className="ss-section" aria-label="Plans">
+        <section className="ss-section" id={plans?.id} aria-labelledby="plans-h">
           <div className="wrap">
+            <h2 id="plans-h">{plans?.title}</h2>
             <PricingTiers
               strings={t}
               freeFeatures={pick("Free")}
@@ -39,7 +44,7 @@ export default function PricingPage({ content, config }: { content: PageContent;
             </p>
           </div>
         </section>
-        <PageBody content={content} />
+        <PageBody content={body} />
       </main>
       <SiteFooter config={config} />
     </>
