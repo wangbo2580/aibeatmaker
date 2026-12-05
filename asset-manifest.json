@@ -1,0 +1,26 @@
+{
+  "available": [
+    "/images/contact-desk.png",
+    "/images/hero-studio.png",
+    "/images/pricing-desk.png",
+    "/images/release-night.png",
+    "/images/style-console.png",
+    "/images/use-booth.png",
+    "/images/vision-manifest.json",
+    "/images/entities/bpm-trap.svg",
+    "/images/entities/bpm-drill.svg",
+    "/images/entities/bpm-boombap.svg",
+    "/images/entities/bpm-lofi.svg",
+    "/images/entities/bpm-rnb.svg",
+    "/images/entities/pro-annual.svg",
+    "/images/entities/studio-annual.svg",
+    "/images/entities/cmp-price.svg",
+    "/images/entities/cmp-yearly.svg",
+    "/images/entities/cmp-length.svg",
+    "/images/entities/cmp-formats.svg",
+    "/images/entities/cmp-variants.svg",
+    "/images/entities/cmp-projects.svg",
+    "/images/entities/cmp-license.svg"
+  ],
+  "missing": []
+}

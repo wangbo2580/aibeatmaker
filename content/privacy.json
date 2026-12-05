@@ -1,0 +1,53 @@
+{
+  "title": "Privacy Policy – Aibeatmaker",
+  "description": "How Aibeatmaker handles your data: beats are made in your browser and never uploaded, contact messages are kept only to answer you.",
+  "h1": "Privacy Policy",
+  "heroText": "Aibeatmaker is a beat maker online that works entirely in your browser. The beats you create never leave your device, and the only personal data we hold is what you send us yourself.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-collect",
+      "title": "What we collect",
+      "body": "Using the free beat maker needs no account and no sign-up, so there is nothing to collect while you work. Your style, BPM and mood choices and the drum pattern you generate are processed on your own device and are not sent to us or anyone else.",
+      "items": [
+        {
+          "title": "Beats you export",
+          "body": "Exported audio files are created and downloaded on your device. We never receive a copy and cannot recover one for you."
+        },
+        {
+          "title": "Payments",
+          "body": "Paid plans are billed through Stripe. We never see or store your card details; Stripe handles the payment and shares only the records needed to confirm your plan."
+        }
+      ]
+    },
+    {
+      "id": "contact-messages",
+      "title": "Messages you send us",
+      "body": "When you write through the form on our contact page, we keep your message and the address you give so we can reply. We use it for nothing else and delete it once your question is resolved."
+    },
+    {
+      "id": "sharing",
+      "title": "Who we share data with",
+      "body": "Only the payment processor named above receives anything connected to a purchase, and only what billing requires. We do not sell or trade data, and we run no advertising trackers."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your choices and requests",
+      "body": "You can ask what we hold, correct it or have it deleted by writing through the contact form. Payment records we cannot delete ourselves are covered by Stripe's own records, which follow Stripe's retention policy."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If the way we handle data changes, we will update this page. The date at the bottom shows the last revision."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Aibeatmaker"
+    }
+  }
+}

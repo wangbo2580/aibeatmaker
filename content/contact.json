@@ -1,0 +1,38 @@
+{
+  "title": "Contact – Aibeatmaker",
+  "description": "Reach the team behind Aibeatmaker through the message form: report a wrong result, ask about billing, or request your data. Include the details we list.",
+  "h1": "Contact",
+  "heroText": "The fastest way to reach us is the message form below. Tell us what you were doing when the problem happened and we can usually reply within a few working days.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "beat-questions",
+      "title": "A beat or a result looks wrong",
+      "body": "If a generated beat does not match what you asked for, or the site will not make a beat online the way the page describes, write to us and include the style, BPM and mood you chose and what you expected instead. That is what we need to reproduce the problem."
+    },
+    {
+      "id": "billing-questions",
+      "title": "Billing and plans",
+      "body": "For questions about a charge, a plan, cancelling or a refund, include the email address you paid with and the date of the charge. Refund requests follow our refund policy."
+    },
+    {
+      "id": "privacy-requests",
+      "title": "Privacy and data requests",
+      "body": "To ask what data we hold about you or have it deleted, write to us with the email address your messages or payments came from. Our privacy policy explains what we keep."
+    },
+    {
+      "id": "what-we-cannot-help",
+      "title": "What we cannot help with",
+      "body": "Aibeatmaker makes original instrumental beats. We cannot clear samples or vocals you add on top of a beat, license beats you made elsewhere, or provide support for other music software."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Aibeatmaker"
+    }
+  }
+}

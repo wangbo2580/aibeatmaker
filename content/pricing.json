@@ -1,0 +1,257 @@
+{
+  "title": "Pricing & Plans – Aibeatmaker — AI Beat Maker Pricing",
+  "description": "AI beat maker pricing at Aibeatmaker: make beats free, or go Pro at $9/month for WAV, stems and saved projects. Studio $19/month. Cancel anytime.",
+  "h1": "Aibeatmaker pricing",
+  "heroText": "Aibeatmaker is free to use: make a beat in your browser, download the MP3 and release it commercially without paying anything. The paid plans are for artists who mix: WAV files, separate stems, longer beats, several takes per render and saved projects. Pick a plan below; every price is in US dollars and you can cancel anytime.",
+  "ctas": [
+    {
+      "label": "Start free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Go Pro",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Two paid tiers, each with a yearly option that works out about 17% cheaper than paying monthly.",
+      "items": [
+        {
+          "title": "Free – $0",
+          "body": "For trying the site before you commit. Generate and preview beats in your browser with no sign-up. Download your beat as an MP3 up to 60 seconds, with a commercial license for Spotify, Apple Music and other streaming platforms. Regenerate and tweak as much as you need."
+        },
+        {
+          "title": "Pro – $9/month (or $90/year)",
+          "body": "For artists who are writing songs and mixing. Everything in Free, plus: WAV download and separate stem tracks for mixing, beats up to 3 minutes, 5 style variants per render, and 20 saved projects you can reopen and re-render. Yearly billing is $90, about $7.50 a month."
+        },
+        {
+          "title": "Studio – $19/month (or $190/year)",
+          "body": "For artists producing many records. Everything in Pro, plus: beats up to 5 minutes, 10 style variants per render, and 100 saved projects. Yearly billing is $190, about $15.83 a month."
+        }
+      ],
+      "table": {
+        "caption": "Pro and Studio yearly billing",
+        "columns": [
+          "Plan",
+          "Yearly price",
+          "Works out to",
+          "You save"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Pro yearly",
+              "$90 a year",
+              "$7.50 a month",
+              "17% vs monthly"
+            ],
+            "status": "working",
+            "recordKey": "pro-annual",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://site.example/pricing/"
+          },
+          {
+            "cells": [
+              "Studio yearly",
+              "$190 a year",
+              "$15.83 a month",
+              "17% vs monthly"
+            ],
+            "status": "working",
+            "recordKey": "studio-annual",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://site.example/pricing/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "comparison",
+      "title": "What each plan unlocks",
+      "body": "One row per difference between the plans.",
+      "items": [
+        {
+          "title": "Recommended: Pro",
+          "body": "Pro is the best entry value: it costs less than comparable plans from [Suno](https://suno.com/pricing) ($10 a month, read 2026-12-05) and [SOUNDRAW](https://soundraw.io/pricing) ($16.99 a month, read 2026-12-05), while adding WAV and stem exports those entry plans gate behind higher tiers."
+        }
+      ],
+      "table": {
+        "caption": "Plan comparison",
+        "columns": [
+          "Feature",
+          "Free",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$9/month",
+              "$19/month"
+            ],
+            "status": "working",
+            "recordKey": "cmp-price",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://site.example/pricing/"
+          },
+          {
+            "cells": [
+              "Yearly option",
+              "–",
+              "$90/year",
+              "$190/year"
+            ],
+            "status": "working",
+            "recordKey": "cmp-yearly",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://site.example/pricing/"
+          },
+          {
+            "cells": [
+              "Longest beat",
+              "60 seconds",
+              "3 minutes",
+              "5 minutes"
+            ],
+            "status": "working",
+            "recordKey": "cmp-length",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://site.example/pricing/"
+          },
+          {
+            "cells": [
+              "Download formats",
+              "MP3",
+              "MP3, WAV, stems",
+              "MP3, WAV, stems"
+            ],
+            "status": "working",
+            "recordKey": "cmp-formats",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://site.example/pricing/"
+          },
+          {
+            "cells": [
+              "Variants per render",
+              "1",
+              "5",
+              "10"
+            ],
+            "status": "working",
+            "recordKey": "cmp-variants",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://site.example/pricing/"
+          },
+          {
+            "cells": [
+              "Saved projects",
+              "–",
+              "20",
+              "100"
+            ],
+            "status": "working",
+            "recordKey": "cmp-projects",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://site.example/pricing/"
+          },
+          {
+            "cells": [
+              "Commercial license",
+              "Included",
+              "Included",
+              "Included"
+            ],
+            "status": "working",
+            "recordKey": "cmp-license",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://site.example/pricing/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "How billing, cancelling and refunds work."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I cancel my subscription?",
+      "answer": "Yes, anytime. Your plan stays active until the end of the period you already paid for, then it does not renew. Beats you exported remain yours under their commercial license."
+    },
+    {
+      "question": "How do refunds work?",
+      "answer": "Refunds follow the [refund policy](/refund/): if a plan does not work for you, write through the [contact page](/contact/) shortly after purchase and we will make it right. Yearly plans can be refunded within the first 14 days."
+    },
+    {
+      "question": "Do I need an account to use the free plan?",
+      "answer": "No. The free plan runs without sign-up: open the site, make a beat and download the MP3. An account is only created when you buy a paid plan, because saved projects have to live somewhere."
+    },
+    {
+      "question": "How do payments run?",
+      "answer": "Checkout is handled by our payment provider with card payment. Prices are in US dollars and shown before you confirm. Subscriptions renew at the same price until you cancel, on the terms in the [terms of service](/terms/)."
+    },
+    {
+      "question": "Is the commercial license the same on every plan?",
+      "answer": "Yes. Free, Pro and Studio all include the commercial license for releasing tracks on streaming platforms and selling your songs. The paid plans change formats, length, variants and saved projects, never the license."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Aibeatmaker Pro and Studio plans",
+    "description": "Paid plans for the Aibeatmaker browser beat maker: WAV and stem exports, longer beats, multiple variants per render and saved projects.",
+    "brand": {
+      "@type": "Brand",
+      "name": "Aibeatmaker"
+    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Free",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro",
+        "price": "9",
+        "priceCurrency": "USD",
+        "category": "monthly"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro yearly",
+        "price": "90",
+        "priceCurrency": "USD",
+        "category": "yearly"
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio",
+        "price": "19",
+        "priceCurrency": "USD",
+        "category": "monthly"
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio yearly",
+        "price": "190",
+        "priceCurrency": "USD",
+        "category": "yearly"
+      }
+    ]
+  }
+}
