@@ -53,9 +53,7 @@
               "17% vs monthly"
             ],
             "status": "working",
-            "recordKey": "pro-annual",
-            "observedAt": "2026-12-05",
-            "sourceUrl": "https://site.example/pricing/"
+            "recordKey": "pro-annual"
           },
           {
             "cells": [
@@ -65,12 +63,9 @@
               "17% vs monthly"
             ],
             "status": "working",
-            "recordKey": "studio-annual",
-            "observedAt": "2026-12-05",
-            "sourceUrl": "https://site.example/pricing/"
+            "recordKey": "studio-annual"
           }
-        ],
-        "lastCheckedAt": "2026-12-05"
+        ]
       }
     },
     {
@@ -100,9 +95,7 @@
               "$19/month"
             ],
             "status": "working",
-            "recordKey": "cmp-price",
-            "observedAt": "2026-12-05",
-            "sourceUrl": "https://site.example/pricing/"
+            "recordKey": "cmp-price"
           },
           {
             "cells": [
@@ -112,9 +105,7 @@
               "$190/year"
             ],
             "status": "working",
-            "recordKey": "cmp-yearly",
-            "observedAt": "2026-12-05",
-            "sourceUrl": "https://site.example/pricing/"
+            "recordKey": "cmp-yearly"
           },
           {
             "cells": [
@@ -124,9 +115,7 @@
               "5 minutes"
             ],
             "status": "working",
-            "recordKey": "cmp-length",
-            "observedAt": "2026-12-05",
-            "sourceUrl": "https://site.example/pricing/"
+            "recordKey": "cmp-length"
           },
           {
             "cells": [
@@ -136,9 +125,7 @@
               "MP3, WAV, stems"
             ],
             "status": "working",
-            "recordKey": "cmp-formats",
-            "observedAt": "2026-12-05",
-            "sourceUrl": "https://site.example/pricing/"
+            "recordKey": "cmp-formats"
           },
           {
             "cells": [
@@ -148,9 +135,7 @@
               "10"
             ],
             "status": "working",
-            "recordKey": "cmp-variants",
-            "observedAt": "2026-12-05",
-            "sourceUrl": "https://site.example/pricing/"
+            "recordKey": "cmp-variants"
           },
           {
             "cells": [
@@ -160,9 +145,7 @@
               "100"
             ],
             "status": "working",
-            "recordKey": "cmp-projects",
-            "observedAt": "2026-12-05",
-            "sourceUrl": "https://site.example/pricing/"
+            "recordKey": "cmp-projects"
           },
           {
             "cells": [
@@ -172,12 +155,9 @@
               "Included"
             ],
             "status": "working",
-            "recordKey": "cmp-license",
-            "observedAt": "2026-12-05",
-            "sourceUrl": "https://site.example/pricing/"
+            "recordKey": "cmp-license"
           }
-        ],
-        "lastCheckedAt": "2026-12-05"
+        ]
       }
     },
     {

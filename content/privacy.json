@@ -26,6 +26,11 @@
       "body": "When you write through the form on our contact page, we keep your message and the address you give so we can reply. We use it for nothing else and delete it once your question is resolved."
     },
     {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as the style, tempo and mood you picked) to keep the tool working; the beat itself never leaves your browser, and no audio you make or record here is transmitted or stored by us."
+    },
+    {
       "id": "sharing",
       "title": "Who we share data with",
       "body": "Only the payment processor named above receives anything connected to a purchase, and only what billing requires. We do not sell or trade data, and we run no advertising trackers."

@@ -85,9 +85,7 @@
               "Hard, rolling hi-hats"
             ],
             "status": "working",
-            "recordKey": "bpm-trap",
-            "observedAt": "2026-12-05",
-            "sourceUrl": "https://site.example/"
+            "recordKey": "bpm-trap"
           },
           {
             "cells": [
@@ -96,9 +94,7 @@
               "Sliding 808s, sparse drums"
             ],
             "status": "working",
-            "recordKey": "bpm-drill",
-            "observedAt": "2026-12-05",
-            "sourceUrl": "https://site.example/"
+            "recordKey": "bpm-drill"
           },
           {
             "cells": [
@@ -107,9 +103,7 @@
               "Dusty, head-nodding breaks"
             ],
             "status": "working",
-            "recordKey": "bpm-boombap",
-            "observedAt": "2026-12-05",
-            "sourceUrl": "https://site.example/"
+            "recordKey": "bpm-boombap"
           },
           {
             "cells": [
@@ -118,9 +112,7 @@
               "Soft, relaxed, dusty"
             ],
             "status": "working",
-            "recordKey": "bpm-lofi",
-            "observedAt": "2026-12-05",
-            "sourceUrl": "https://site.example/"
+            "recordKey": "bpm-lofi"
           },
           {
             "cells": [
@@ -129,12 +121,9 @@
               "Smooth chords, slow groove"
             ],
             "status": "working",
-            "recordKey": "bpm-rnb",
-            "observedAt": "2026-12-05",
-            "sourceUrl": "https://site.example/"
+            "recordKey": "bpm-rnb"
           }
-        ],
-        "lastCheckedAt": "2026-12-05"
+        ]
       }
     },
     {

@@ -1,0 +1,43 @@
+import type { PageContent, SiteConfig } from "@/lib/content";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { PageBody, CopyText } from "@/components/native/PageBody";
+import PricingTiers from "@/components/native/PricingTiers";
+import { uiStringsFor } from "@/lib/ui-strings";
+
+export default function PricingPage({ content, config }: { content: PageContent; config: SiteConfig }) {
+  const t = uiStringsFor(config.language ?? "en");
+  // Feature lists come from the approved copy's plans section items.
+  const plans = content.sections.find((s) => s.id === "plans");
+  const pick = (title: string) =>
+    plans?.items?.find((i) => i.title === title)?.body.split("; ").map((s) => s.replace(/\.$/, "")) ?? [];
+  return (
+    <>
+      <a className="skip" href="#main">
+        {t.headerSkip}
+      </a>
+      <SiteHeader config={config} path="/pricing/" />
+      <main id="main">
+        <section className="doc-hero" aria-labelledby="page-h1">
+          <div className="wrap">
+            <h1 id="page-h1">{content.h1}</h1>
+            <p className="lede">
+              <CopyText text={content.heroText} />
+            </p>
+          </div>
+        </section>
+        <section id="plans" className="ss-section" aria-label="Plans">
+          <div className="wrap">
+            <PricingTiers
+              strings={t}
+              freeFeatures={pick("Free")}
+              proFeatures={pick("Pro")}
+              studioFeatures={pick("Studio")}
+            />
+          </div>
+        </section>
+        <PageBody content={content} />
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}
