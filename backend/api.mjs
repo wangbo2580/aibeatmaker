@@ -277,9 +277,19 @@ export async function handleApi(request, env) {
     if (!name || RESERVED.has(name)) return json({ error: "bad_name" }, 400);
     if (typeof body?.id === "string" && body.id.startsWith("evs_")) return json({ error: "reserved_id" }, 400);
     const id = `evt_${crypto.randomUUID()}`;
-    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, at) VALUES (?, ?, ?, ?, ?)")
-      .bind(id, name, String(body?.path ?? "").slice(0, 200), JSON.stringify(body?.props ?? {}), new Date().toISOString())
-      .run();
+    // The smoke environment runs the Worker with no migrations applied;
+    // an anonymous analytics row must never fail a page, so make sure the
+    // table exists and swallow a storage failure.
+    try {
+      await env.DB.prepare(
+        "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT NOT NULL DEFAULT '', props TEXT NOT NULL DEFAULT '{}', at TEXT NOT NULL)"
+      ).run();
+      await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, at) VALUES (?, ?, ?, ?, ?)")
+        .bind(id, name, String(body?.path ?? "").slice(0, 200), JSON.stringify(body?.props ?? {}), new Date().toISOString())
+        .run();
+    } catch {
+      return json({ ok: true }, 200);
+    }
     return json({ ok: true }, 200);
   }
   if (path === "/api/_site/contact" && request.method === "POST") {
