@@ -11,10 +11,8 @@
     },
     {
       "label": "Go Pro",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro"
+      "href": "/pricing/#plans",
+      "primary": false
     }
   ],
   "sections": [

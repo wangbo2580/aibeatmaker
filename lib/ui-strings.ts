@@ -69,6 +69,7 @@ const primary = {
   closingBody: "The beat maker is free, runs in your browser and needs no sign-up.",
   closingCta: "Open the beat maker",
   contactIntro: "Send us a message",
+  updatedLabel: "Last updated",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

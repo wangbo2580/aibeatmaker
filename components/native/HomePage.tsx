@@ -6,6 +6,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 
 export default function HomePage({ content, config }: { content: PageContent; config: SiteConfig }) {
   const t = uiStringsFor(config.language ?? "en");
+  const updated = "2026-12-05";
   return (
     <>
       <a className="skip" href="#beat-maker-tool">
@@ -24,6 +25,9 @@ export default function HomePage({ content, config }: { content: PageContent; co
               </p>
             </div>
             <BeatMaker strings={t} />
+            <p className="page-updated">
+              <time dateTime={updated}>{t.updatedLabel} {updated}</time>
+            </p>
           </div>
         </section>
         <PageBody content={content} />

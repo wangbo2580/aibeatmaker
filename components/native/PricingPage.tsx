@@ -6,6 +6,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 
 export default function PricingPage({ content, config }: { content: PageContent; config: SiteConfig }) {
   const t = uiStringsFor(config.language ?? "en");
+  const updated = "2026-12-05";
   // Feature lists come from the approved copy's plans section items.
   const plans = content.sections.find((s) => s.id === "plans");
   const pick = (title: string) =>
@@ -33,6 +34,9 @@ export default function PricingPage({ content, config }: { content: PageContent;
               proFeatures={pick("Pro")}
               studioFeatures={pick("Studio")}
             />
+            <p className="page-updated">
+              <time dateTime={updated}>{t.updatedLabel} {updated}</time>
+            </p>
           </div>
         </section>
         <PageBody content={content} />

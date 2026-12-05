@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { normalizeRoutePath } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -8,9 +11,18 @@ import { uiStringsFor } from "@/lib/ui-strings";
 // its own. The header keeps the links grouped close together with the main
 // action at the far right; on a phone the nav is one short row.
 
-export function SiteHeader({ config, path }: { config: SiteConfig; path?: string }) {
+export function SiteHeader({
+  config,
+  path,
+  currentPath,
+}: {
+  config: SiteConfig;
+  path?: string;
+  currentPath?: string;
+}) {
+  const pathname = usePathname();
   const t = uiStringsFor(config.language);
-  const current = normalizeRoutePath(path ?? "/");
+  const current = normalizeRoutePath(path ?? currentPath ?? pathname ?? "/");
   return (
     <header className="site-header">
       <div className="wrap header-row">

@@ -625,6 +625,12 @@ a {
   margin: 10px 0 0;
 }
 
+.page-updated {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 14px 0 0;
+}
+
 @media (max-width: 500px) {
   .ss-table th,
   .ss-table td {
