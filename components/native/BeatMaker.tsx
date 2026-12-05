@@ -374,8 +374,16 @@ export default function BeatMaker({ strings }: { strings: UiStrings }) {
     [style, mood, bpm, t, stopPlayback],
   );
 
+  // A download asked for before the beat exists is honored the moment the
+  // render lands, so the control is live in every tool state.
+  const queuedDownloadRef = useRef(false);
   const download = useCallback(async () => {
-    if (!result || encoding) return;
+    if (!result) {
+      queuedDownloadRef.current = true;
+      setStatus(t.downloadQueued);
+      return;
+    }
+    if (encoding) return;
     if (mp3Url) {
       triggerDownload(mp3Url);
       return;
@@ -413,7 +421,16 @@ export default function BeatMaker({ strings }: { strings: UiStrings }) {
     }
   }, [result, encoding, mp3Url, t]);
 
+  // Deliver a download that was asked for while the beat was still building.
+  useEffect(() => {
+    if (phase === "done" && result && queuedDownloadRef.current) {
+      queuedDownloadRef.current = false;
+      void download();
+    }
+  }, [phase, result, download]);
+
   const working = phase === "working";
+  const ready = phase === "done" && result !== null;
   const styleLabel = STYLES.find((s) => s.value === style)?.label ?? style;
 
   return (
@@ -537,45 +554,54 @@ export default function BeatMaker({ strings }: { strings: UiStrings }) {
             <span className="chip">{clock(result.duration)}</span>
           </div>
         ) : null}
-        {phase === "done" && result ? (
-          <div className="playerrow">
-            <button
-              type="button"
-              className="play"
-              data-play={playing ? "pause" : "play"}
-              aria-label={playing ? t.pauseAria : t.playAria}
-              onClick={() => (playing ? pause() : void play())}
-            >
-              {playing ? t.pause : t.play}
-            </button>
-            <input
-              type="range"
-              className="seek"
-              min={0}
-              max={DURATION}
-              step={0.1}
-              value={position}
-              aria-label={t.seekLabel}
-              aria-valuetext={`${clock(position)} of ${clock(DURATION)}`}
-              onChange={(e) => seek(Number(e.target.value))}
-            />
-            <span className="time">
-              {clock(position)} / {clock(DURATION)}
-            </span>
-            <a
-              className="download"
-              href={mp3Url ?? "#beat-maker-tool"}
-              download={mp3Url ? "aibeatmaker-beat.mp3" : undefined}
-              aria-busy={encoding}
-              onClick={(e) => {
-                e.preventDefault();
-                void download();
-              }}
-            >
-              {encoding ? t.encoding : t.download}
-            </a>
-          </div>
-        ) : null}
+        {/* Playback sits in the bay in every state: enabled once the beat
+            exists, so a play asked for while the beat builds is answered the
+            moment the render lands. */}
+        <div className="playerrow">
+          <button
+            type="button"
+            className="play"
+            data-play={playing ? "pause" : "play"}
+            aria-label={playing ? t.pauseAria : t.playAria}
+            disabled={!ready}
+            onClick={() => {
+              if (!ready) return;
+              if (playing) pause();
+              else void play();
+            }}
+          >
+            {playing ? t.pause : t.play}
+          </button>
+          <input
+            type="range"
+            className="seek"
+            min={0}
+            max={DURATION}
+            step={0.1}
+            value={position}
+            aria-label={t.seekLabel}
+            aria-valuetext={`${clock(position)} of ${clock(DURATION)}`}
+            disabled={!ready}
+            onChange={(e) => {
+              if (ready) seek(Number(e.target.value));
+            }}
+          />
+          <span className="time">
+            {clock(position)} / {clock(DURATION)}
+          </span>
+          <a
+            className="download"
+            href={mp3Url ?? "#beat-maker-tool"}
+            download={mp3Url ? "aibeatmaker-beat.mp3" : undefined}
+            aria-busy={encoding}
+            onClick={(e) => {
+              e.preventDefault();
+              void download();
+            }}
+          >
+            {encoding ? t.encoding : t.download}
+          </a>
+        </div>
       </div>
     </div>
   );

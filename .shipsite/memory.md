@@ -14,11 +14,12 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-05 · Maker chose build: The [data-play] playback control is always present in the beat-maker result area in every tool state (idle "Your beat lands here", generating, done), disabled u — why: QA blocked again on the same acceptance finding after the previous build added data-play to the play button. A live-browser check on ver_60bf2f57-b6e shows the attribute exists once a beat is ready, but the control is unmounted in the idle (from run_60bf2f57-b6e-infra-qa)
 - 2026-12-05 · Maker chose build: /pricing/ sells exactly the approved pricing contract: the Pro card and every price mention on the page show $9 per month (what checkout charges), never $16.99 — why: QA blocked on 5 findings; three are defects in built pages/spec files: the /pricing/ page displays $16.99 while the approved pricing contract and checkout both charge $9 (a copy defect against the contract, not a repricing question), the pr (from run_964dfcd8-8fe-infra-qa)
 - 2026-12-05 · Pro 的价格以 Monetization Contract 为准：$9/月（checkout 也收 $9）。页面文案（如 $16.99、或"比 SOUNDRAW $16.99 便宜"的表述）若与 $9 冲突，一律按 $9 改页面，绝不反过来改合同或价格。/pricing/ 还必须逐条写明免费层许可：可商用、可上流媒体/DSP 发布（Spotify、TikTok、YouTube）、无按曲目收费 —— 这是 diff-2 的差异化承诺。 — why: run_964dfcd8-8fe-infra-qa 的 honest-selling:price-shown-not-charged 与 diff-2/beat-T8 检查：页面显示 $16.99 与合同矛盾；DSP 条款竞品全部不写，本站承诺写清。 (from run_964dfcd8-8fe-infra-qa)
 
 ## Open issues
-_(none yet)_
+- 2026-12-05 · QA keeps finding: route-1 jtbd-e2e trap-140-generate-and-hear click "[data-play]" — cause identified 2026-12-05: the play control is conditionally mounted (plain-text result area while idle/generating), so the attribute  — why: Live browser on ver_60bf2f57-b6e: [data-play] exists as BUTTON "Play" only after data-state="done"; idle result area is text "Your beat lands here…", so the acceptance sample's click during the ~10 s render matches nothing. (from run_60bf2f57-b6e-infra-qa)
 
 ## Lessons
 - 2026-12-05 · Free-plan sites must keep a visible footer link to https://shipsite.ai ("Made with ShipSite.ai") — QA's commerce check (site-outcome:attribution) blocks every page without it; ours lives in SiteChrome.tsx SiteFooter + ui (from run_60bf2f57-b6e)

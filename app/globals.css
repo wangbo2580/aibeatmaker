@@ -472,6 +472,27 @@ a {
   transform: translateY(1px);
 }
 
+/* Not ready yet: same shape, dimmed, inert — never a different control. */
+.play:disabled {
+  background: var(--surface-2, #1b4648);
+  color: var(--text-quiet, #9ed3bb);
+  cursor: default;
+}
+
+.play:disabled:hover {
+  background: var(--surface-2, #1b4648);
+}
+
+.play:disabled:active {
+  transform: none;
+}
+
+.seek:disabled {
+  opacity: 0.55;
+  cursor: default;
+  accent-color: var(--text-quiet, #9ed3bb);
+}
+
 .playerrow input[type="range"].seek {
   flex: 1 1 120px;
   min-width: 0;

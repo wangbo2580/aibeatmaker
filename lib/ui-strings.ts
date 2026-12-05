@@ -27,6 +27,7 @@ const primary = {
   paidLine: "Pro, $9 a month, adds 3-minute beats, WAV + stems, 5 variants and saved projects.",
   bayWorking: "Building your kick pattern…",
   bayReady: "Your beat is ready — press play.",
+  downloadQueued: "Your MP3 downloads the moment the beat is ready.",
   stageDrums: "Laying the drums",
   stageBass: "Wiring the bass",
   stageKeys: "Shading the keys",
