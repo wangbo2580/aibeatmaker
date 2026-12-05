@@ -14,10 +14,13 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-05 · Maker chose build: /pricing/ sells exactly the approved pricing contract: the Pro card and every price mention on the page show $9 per month (what checkout charges), never $16.99 — why: QA blocked on 5 findings; three are defects in built pages/spec files: the /pricing/ page displays $16.99 while the approved pricing contract and checkout both charge $9 (a copy defect against the contract, not a repricing question), the pr (from run_964dfcd8-8fe-infra-qa)
+- 2026-12-05 · Pro 的价格以 Monetization Contract 为准：$9/月（checkout 也收 $9）。页面文案（如 $16.99、或"比 SOUNDRAW $16.99 便宜"的表述）若与 $9 冲突，一律按 $9 改页面，绝不反过来改合同或价格。/pricing/ 还必须逐条写明免费层许可：可商用、可上流媒体/DSP 发布（Spotify、TikTok、YouTube）、无按曲目收费 —— 这是 diff-2 的差异化承诺。 — why: run_964dfcd8-8fe-infra-qa 的 honest-selling:price-shown-not-charged 与 diff-2/beat-T8 检查：页面显示 $16.99 与合同矛盾；DSP 条款竞品全部不写，本站承诺写清。 (from run_964dfcd8-8fe-infra-qa)
 
 ## Open issues
 _(none yet)_
 
 ## Lessons
+- 2026-12-05 · Free-plan sites must keep a visible footer link to https://shipsite.ai ("Made with ShipSite.ai") — QA's commerce check (site-outcome:attribution) blocks every page without it; ours lives in SiteChrome.tsx SiteFooter + ui (from run_60bf2f57-b6e)
+- 2026-12-05 · On-device generation takes ~9.6–10.9 s: any acceptance sample or script that clicks [data-play] or "Download MP3" must wait for data-state="done" — a fixed sleep (e.g. 2000 ms) fails against the real duration and is neve — why: run_964dfcd8-8fe-infra-qa: all three samples (trap-140-generate-and-hear, play-toggle, download-mp3) failed at a fixed 2 s wait; the same flows passed when waiting for data-state="done"; duration measured twice in a real browser. (from run_964dfcd8-8fe-infra-qa)
 - 2026-12-05 · Aibeatmaker 设计已定稿为「Amber console」：深青 #0e2a2c 地 + 琥珀 #f4a83c、Anton/Atkinson、音序器步进格签名；首屏即工具（三控件 + Generate），永无登录模态与 token 计数。 — why: 五家竞品全部在生成处挡匿名访客（teardown T1/T9），这是本站唯一必赢点；后续设计与文案不得再给工具加控件或加墙。 (from run_624d3ab4-ab0-design)

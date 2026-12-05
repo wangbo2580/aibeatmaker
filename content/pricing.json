@@ -174,7 +174,26 @@
       "items": [
         {
           "title": "Recommended: Pro",
-          "body": "At $9 a month, Pro costs less than comparable plans from [Suno](https://suno.com/pricing) ($10 a month, read 2026-12-05) and [SOUNDRAW](https://soundraw.io/pricing) ($16.99 a month, read 2026-12-05), while adding WAV and stem exports those entry plans gate behind higher tiers."
+          "body": "Pro is $9 a month. The comparable plans cost more: [Suno](https://suno.com/pricing)'s entry plan is $10 a month (read 2026-12-05) and [SOUNDRAW](https://soundraw.io/pricing)'s comparable plan is $16.99 a month (read 2026-12-05), and both gate WAV and stem exports behind their higher tiers."
+        }
+      ]
+    },
+    {
+      "id": "licence",
+      "title": "What the free licence permits, line by line",
+      "body": "The rules most beat makers hide behind a plan are the ones you need before a release. Here is exactly what every beat you download on the free tier carries — the same licence the paid plans ship, with nothing held back.",
+      "items": [
+        {
+          "title": "Commercial use",
+          "body": "Release and sell the songs you make with your beats. There is no attribution requirement and no royalty share: what your music earns is yours."
+        },
+        {
+          "title": "Streaming and DSP release",
+          "body": "Put your tracks on Spotify, Apple Music, TikTok, YouTube, Amazon Music, Deezer and Tidal. Monetized YouTube videos and paid advertising are covered too — no platform is excluded and no licence upgrade is needed first."
+        },
+        {
+          "title": "No per-track fees",
+          "body": "One download, one licence, zero extra charges: no per-track fee, no per-release fee and no cap on how many tracks you release. Regenerate as often as you like; every take carries the same licence."
         }
       ]
     },

@@ -1089,14 +1089,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "live_payment_keys"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1526,5 +1518,13 @@
       ]
     }
   ],
-  "footerNote": "Aibeatmaker is an independent site run by its owner and is not affiliated with Spotify, Apple Music, Suno, SOUNDRAW or Beatoven. Beats are generated on your own device; this page is information, not legal advice."
+  "footerNote": "Aibeatmaker is an independent site run by its owner and is not affiliated with Spotify, Apple Music, Suno, SOUNDRAW or Beatoven. Beats are generated on your own device; this page is information, not legal advice.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "live_payment_keys"
+    ]
+  }
 }

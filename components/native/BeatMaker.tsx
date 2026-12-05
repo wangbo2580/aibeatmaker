@@ -520,6 +520,7 @@ export default function BeatMaker({ strings }: { strings: UiStrings }) {
         <p className="status">
           {working ? stage === "drums" ? t.stageDrums : stage === "bass" ? t.stageBass : stage === "keys" ? t.stageKeys : t.stageMix : status}
         </p>
+        {phase === "ready" ? <p className="status paid">{t.paidLine}</p> : null}
         {phase === "done" && result ? (
           <svg className="wave" viewBox="0 0 200 44" preserveAspectRatio="none" role="img" aria-label={t.waveLabel}>
             {result.peaks.map((p, i) => {

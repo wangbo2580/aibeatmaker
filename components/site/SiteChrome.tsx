@@ -73,7 +73,13 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         </div>
         <p className="footer-note">{config.footerNote}</p>
         <p className="footer-small">{t.footerSkim}</p>
-        <p className="footer-copy">© {new Date().getFullYear()} {config.brandName}</p>
+        <p className="footer-copy">
+          © {new Date().getFullYear()} {config.brandName} ·{" "}
+          {/* Free-plan attribution the platform's owner-accounts contract asks for. */}
+          <a className="footer-link" href="https://shipsite.ai" rel="noopener">
+            {t.footerAttribution}
+          </a>
+        </p>
       </div>
     </footer>
   );
