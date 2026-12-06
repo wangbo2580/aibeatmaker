@@ -137,6 +137,20 @@ export type ToolSpec = {
   privacyNote: string;
 };
 
+/**
+ * One analytics vendor tag. Only the keys the owner configured are present.
+ * Shipsite keeps these current in lib/site-config.json: components read the
+ * config at run time (components/site/AnalyticsTags.tsx), never an id inlined
+ * at build time or read from the environment.
+ */
+export type AnalyticsTags = {
+  ga4?: string;
+  clarity?: string;
+  gtm?: string;
+  cloudflare?: string;
+  plausible?: { src: string; domain?: string };
+};
+
 export type SiteConfig = {
   title: string;
   description: string;
@@ -192,6 +206,8 @@ export type SiteConfig = {
     backendMode?: "STATIC_ONLY" | "WORKER_REQUIRED";
   };
   fontLinks?: string[];
+  /** The owner's analytics tags; rendered on the production build only. */
+  analyticsTags?: AnalyticsTags;
   ogImage?: string | null;
   brandLogo?: string | null;
   assetPlan?: AssetPlanEntry[];

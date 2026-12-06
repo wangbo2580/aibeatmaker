@@ -13,11 +13,11 @@
     {
       "id": "how-to-request",
       "title": "How to request a refund",
-      "body": "Write to us through the contact form and include the email address you paid with, the date of the charge and the reason. We review every request and reply within a few working days. Refunds are most likely for duplicate charges, charges made after you cancelled, or a plan that clearly did not work as described.",
+      "body": "Write to us through the contact form and include the email address you paid with, the date of the charge and the reason. We review every request and reply within a few working days. First purchases carry a 14-day window: write within 14 days of your first charge and we refund it, including when the plan simply did not do what you needed. Outside that window, refunds are most likely for duplicate charges, charges made after you cancelled, or a plan that clearly did not work as described.",
       "items": [
         {
           "title": "What refunds usually do not cover",
-          "body": "Change of mind after substantial use, and charges where the plan delivered what the pricing page described."
+          "body": "Change of mind after substantial use beyond the 14-day first-purchase window, and charges where the plan delivered what the pricing page described."
         }
       ]
     },

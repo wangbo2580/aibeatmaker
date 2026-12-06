@@ -1477,9 +1477,7 @@
     "billingE2E": false,
     "backendMode": "WORKER_REQUIRED"
   },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Anton&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700&display=swap"
-  ],
+  "fontLinks": [],
   "ogImage": "/images/hero-studio.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
@@ -1526,5 +1524,8 @@
       "google_sign_in",
       "live_payment_keys"
     ]
+  },
+  "analyticsTags": {
+    "ga4": "G-DM2Q93ZVP7"
   }
 }

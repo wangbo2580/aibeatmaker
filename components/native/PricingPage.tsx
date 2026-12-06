@@ -7,10 +7,18 @@ import { uiStringsFor } from "@/lib/ui-strings";
 export default function PricingPage({ content, config }: { content: PageContent; config: SiteConfig }) {
   const t = uiStringsFor(config.language ?? "en");
   const updated = "2026-12-05";
-  // Feature lists come from the approved copy's plans section items.
+  // Feature lists come from the approved copy's plans section items: their
+  // features arrays (short card bullets); a section written as a semicolon
+  // list still works through the body split. Titles carry prices, so the
+  // match is by name prefix, not the whole title.
   const plans = content.sections.find((s) => s.id === "plans");
-  const pick = (title: string) =>
-    plans?.items?.find((i) => i.title === title)?.body.split("; ").map((s) => s.replace(/\.$/, "")) ?? [];
+  const pick = (title: string) => {
+    const item = plans?.items?.find((i) => i.title.startsWith(title));
+    if (!item) return [];
+    return item.features?.length
+      ? item.features
+      : item.body.split("; ").map((s) => s.replace(/\.$/, ""));
+  };
   const body = {
     ...content,
     sections: content.sections.filter((s) => s.id !== plans?.id),

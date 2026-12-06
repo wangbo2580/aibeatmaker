@@ -188,7 +188,7 @@
   "faq": [
     {
       "question": "Is every render different?",
-      "answer": "Not exactly: the engine is deterministic. The same style, mood and BPM always build the same beat, so you can note your settings and come back to the same take. For a different result, change any one of the three settings — even one BPM step gives you a new take."
+      "answer": "Not exactly: the engine is deterministic. One render of the same style, mood and BPM always builds the same beat, so you can note your settings and come back to the same take. For a different result, change any one of the three settings — even one BPM step gives you a new take. The style variants the paid plans add are the one exception, and a deliberate one: each variant is seeded differently on purpose, and each of those takes is just as repeatable."
     },
     {
       "question": "Can I release songs on Spotify and Apple Music?",

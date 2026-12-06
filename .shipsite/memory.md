@@ -19,6 +19,7 @@ _(none yet)_
 - 2026-12-05 · Pro 的价格以 Monetization Contract 为准：$9/月（checkout 也收 $9）。页面文案（如 $16.99、或"比 SOUNDRAW $16.99 便宜"的表述）若与 $9 冲突，一律按 $9 改页面，绝不反过来改合同或价格。/pricing/ 还必须逐条写明免费层许可：可商用、可上流媒体/DSP 发布（Spotify、TikTok、YouTube）、无按曲目收费 —— 这是 diff-2 的差异化承诺。 — why: run_964dfcd8-8fe-infra-qa 的 honest-selling:price-shown-not-charged 与 diff-2/beat-T8 检查：页面显示 $16.99 与合同矛盾；DSP 条款竞品全部不写，本站承诺写清。 (from run_964dfcd8-8fe-infra-qa)
 
 ## Open issues
+- 2026-12-05 · Closed: route-1 jtbd-e2e trap-140-generate-and-hear ("click [data-play]: nothing on the page matches it") — fixed in BeatMaker.tsx: the player row (play button data-play, seek, Download MP3) is mounted in the result bay  — why: Root cause was conditional mounting: generation takes ~10 s on-device while the acceptance sample clicks at 2 s, so the selector matched nothing. recheck_item B1 (QA's own tools check on the deployed copy) and run_build_check both pass on this fix — do not re- (from run_f2c56c4c-363)
 - 2026-12-05 · QA keeps finding: route-1 jtbd-e2e trap-140-generate-and-hear click "[data-play]" — cause identified 2026-12-05: the play control is conditionally mounted (plain-text result area while idle/generating), so the attribute  — why: Live browser on ver_60bf2f57-b6e: [data-play] exists as BUTTON "Play" only after data-state="done"; idle result area is text "Your beat lands here…", so the acceptance sample's click during the ~10 s render matches nothing. (from run_60bf2f57-b6e-infra-qa)
 
 ## Lessons

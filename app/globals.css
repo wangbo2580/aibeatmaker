@@ -1,5 +1,40 @@
 @import "tailwindcss";
 
+/* The display and body faces, self-hosted (SIL Open Font Licence): Anton for
+   display, Atkinson Hyperlegible for reading text. The Google-Fonts stylesheet
+   link the config used to render was unreachable from some visitors'
+   networks, which silently dropped every page onto generic fallback type;
+   these files ship with the site (public/fonts/), so the designed faces
+   render everywhere, offline included. */
+@font-face {
+  font-family: "Anton";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/anton-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/atkinson-hyperlegible-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/atkinson-hyperlegible-400-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/atkinson-hyperlegible-700.woff2") format("woff2");
+}
+
 /* ============================================================
    Aibeatmaker — "Amber console"
    Deep teal ground (#0e2a2c), amber accent (#f4a83c),
@@ -342,10 +377,29 @@ a {
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
+  transition: color 200ms ease;
 }
 
 .chipbtn:hover {
   color: var(--text);
+}
+
+.chipbtn:active {
+  color: var(--text);
+}
+
+/* Reduced motion: every transition and animation lands on its end state at
+   once instead of animating (the job bar and status lines still report
+   progress in words). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* the bay: where the beat lands */
@@ -925,6 +979,233 @@ a {
   font-size: 13px;
   color: var(--muted);
   margin: 8px 0 0;
+}
+
+/* ---------- pricing tiers ---------- */
+/* PricingTiers.tsx ships both period sets in the DOM and toggles with
+   aria-pressed; the inactive set hides here (.tier.hide). */
+
+.billing-toggle {
+  display: inline-flex;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-small);
+  overflow: hidden;
+  background: var(--ground-2);
+  margin: 0 0 26px;
+}
+
+.toggle-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  min-height: 44px;
+  padding: 10px 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 200ms ease, color 200ms ease, transform 80ms ease;
+}
+
+.toggle-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.toggle-btn[aria-pressed="false"]:hover {
+  color: var(--text);
+}
+
+.toggle-btn:active {
+  transform: translateY(1px);
+}
+
+.toggle-badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  /* The accent/on-accent pair (9.2:1) — the translucent amber line over the
+     dark toggle ground measures 3.66:1 against the accent text. */
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.toggle-btn[aria-pressed="true"] .toggle-badge {
+  background: var(--on-accent);
+  color: var(--accent);
+}
+
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.tier {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 26px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tier.hide {
+  display: none;
+}
+
+.tier.featured {
+  border-color: var(--amber-line);
+  box-shadow: 0 0 0 1px var(--amber-line);
+}
+
+.tier-badge {
+  align-self: flex-start;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--on-accent);
+  background: var(--accent);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.tier h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  letter-spacing: 0.02em;
+}
+
+.tier-price {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 46px;
+  line-height: 1;
+  color: var(--text);
+}
+
+.tier-price-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.tier-list {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 9px;
+  flex: 1 1 auto;
+}
+
+.tier-list li {
+  position: relative;
+  padding-left: 24px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.tier-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 2px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.tier-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 16px;
+  padding: 0 22px;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-small);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  transition: background 200ms ease, transform 80ms ease;
+}
+
+.tier-cta:hover {
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+}
+
+.tier-cta:active {
+  transform: translateY(1px);
+}
+
+.tier-cta.quiet {
+  background: transparent;
+  color: var(--accent);
+}
+
+.tier-cta.quiet:hover {
+  background: rgba(244, 168, 60, 0.12);
+}
+
+.tier-terms {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* The contact form's send button shares the tool's primary style. */
+.btn-primary {
+  appearance: none;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  min-height: 48px;
+  padding: 0 26px;
+  cursor: pointer;
+  transition: background 200ms ease, transform 80ms ease;
+}
+
+.btn-primary:hover {
+  background: var(--accent-deep);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+@media (max-width: 700px) {
+  .tiers {
+    grid-template-columns: 1fr;
+  }
+  .billing-toggle {
+    width: 100%;
+  }
+  .toggle-btn {
+    flex: 1 1 50%;
+    justify-content: center;
+  }
 }
 
 /* ---------- motion ---------- */
