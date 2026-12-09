@@ -184,6 +184,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-05"
+    },
+    {
+      "path": "/license/",
+      "contentKey": "license",
+      "role": "guide",
+      "title": "AI Beat Maker No Copyright – Free Commercial-Use Beats",
+      "description": "Beats made with Aibeatmaker are royalty-free for commercial use — no copyright claims, no strikes, no credit needed. What that covers, how it works, and FAQ.",
+      "index": true,
+      "navLabel": "Licensing",
+      "lastModified": "2026-12-09",
+      "canonical": "/license/"
     }
   ],
   "nav": [
@@ -194,6 +205,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Licensing",
+      "href": "/license/"
     }
   ],
   "navGroups": [],
@@ -1491,6 +1506,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Licensing",
+          "href": "/license/"
         },
         {
           "label": "Contact",
