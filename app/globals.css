@@ -982,8 +982,8 @@ a {
 }
 
 /* ---------- pricing tiers ---------- */
-/* PricingTiers.tsx ships both period sets in the DOM and toggles with
-   aria-pressed; the inactive set hides here (.tier.hide). */
+/* PricingTiers.tsx keeps one set of tiers in the DOM; the monthly/annual
+   toggle (aria-pressed) switches the prices and notes in place. */
 
 .billing-toggle {
   display: inline-flex;
@@ -1056,10 +1056,6 @@ a {
   display: flex;
   flex-direction: column;
   gap: 10px;
-}
-
-.tier.hide {
-  display: none;
 }
 
 .tier.featured {
