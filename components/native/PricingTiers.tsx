@@ -3,10 +3,10 @@
 import { useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 
-// The pricing tiers with the monthly/annual toggle. Both sets of tiers are in
-// the page's HTML; the toggle only switches which set shows. The site launches
-// free-first and sales are paused (pricing contract release_authority), so paid
-// tiers carry no checkout link — their call to action goes to /contact/.
+// The pricing tiers with the monthly/annual toggle. One set of tiers is in
+// the DOM; the toggle switches the prices and notes in place, so no sentence
+// appears twice on the page. Paid tiers carry no checkout link — their call
+// to action goes to /contact/.
 export default function PricingTiers({
   strings,
   freeFeatures,
@@ -19,6 +19,7 @@ export default function PricingTiers({
   studioFeatures: string[];
 }) {
   const [period, setPeriod] = useState<"monthly" | "annual">("monthly");
+  const annual = period === "annual";
   return (
     <div className="tiers-block" data-period={period}>
       <div
@@ -46,10 +47,12 @@ export default function PricingTiers({
       </div>
 
       <div className="tiers">
-        <div className={`tier ${period === "monthly" ? "show" : "hide"}`}>
+        <div className="tier">
           <h2>Free</h2>
           <p className="tier-price">$0</p>
-          <p className="tier-price-note">{strings.billingMonthly.toLowerCase()} — no account needed</p>
+          <p className="tier-price-note">
+            {annual ? "forever — no account needed" : strings.billingMonthly.toLowerCase() + " — no account needed"}
+          </p>
           <ul className="tier-list">
             {freeFeatures.map((f) => (
               <li key={f}>{f}</li>
@@ -60,53 +63,12 @@ export default function PricingTiers({
           </a>
         </div>
 
-        <div className={`tier featured ${period === "monthly" ? "show" : "hide"}`}>
+        <div className="tier featured">
           <p className="tier-badge">{strings.badgeRecommended}</p>
           <h2>Pro</h2>
-          <p className="tier-price">$9</p>
-          <p className="tier-price-note">per month</p>
-          <ul className="tier-list">
-            {proFeatures.map((f) => (
-              <li key={f}>{f}</li>
-            ))}
-          </ul>
-          <a className="tier-cta" href="/contact/">{strings.ctaPro}</a>
-          <p className="tier-terms">{strings.priceTermsLine}</p>
-        </div>
-
-        <div className={`tier ${period === "monthly" ? "show" : "hide"}`}>
-          <h2>Studio</h2>
-          <p className="tier-price">$19</p>
-          <p className="tier-price-note">per month</p>
-          <ul className="tier-list">
-            {studioFeatures.map((f) => (
-              <li key={f}>{f}</li>
-            ))}
-          </ul>
-          <a className="tier-cta" href="/contact/">{strings.ctaStudio}</a>
-          <p className="tier-terms">{strings.priceTermsLine}</p>
-        </div>
-
-        <div className={`tier ${period === "annual" ? "show" : "hide"}`}>
-          <h2>Free</h2>
-          <p className="tier-price">$0</p>
-          <p className="tier-price-note">forever — no account needed</p>
-          <ul className="tier-list">
-            {freeFeatures.map((f) => (
-              <li key={f}>{f}</li>
-            ))}
-          </ul>
-          <a className="tier-cta quiet" href="/#beat-maker-tool">
-            {strings.ctaFree}
-          </a>
-        </div>
-
-        <div className={`tier featured ${period === "annual" ? "show" : "hide"}`}>
-          <p className="tier-badge">{strings.badgeRecommended}</p>
-          <h2>Pro</h2>
-          <p className="tier-price">$90</p>
+          <p className="tier-price">{annual ? "$90" : "$9"}</p>
           <p className="tier-price-note">
-            {strings.billingAnnualNote} — $7.50 a month
+            {annual ? strings.billingAnnualNote + " — $7.50 a month" : "per month — yearly billing saves 17%"}
           </p>
           <ul className="tier-list">
             {proFeatures.map((f) => (
@@ -117,11 +79,11 @@ export default function PricingTiers({
           <p className="tier-terms">{strings.priceTermsLine}</p>
         </div>
 
-        <div className={`tier ${period === "annual" ? "show" : "hide"}`}>
+        <div className="tier">
           <h2>Studio</h2>
-          <p className="tier-price">$190</p>
+          <p className="tier-price">{annual ? "$190" : "$19"}</p>
           <p className="tier-price-note">
-            {strings.billingAnnualNote} — $15.83 a month
+            {annual ? strings.billingAnnualNote + " — $15.83 a month" : "per month"}
           </p>
           <ul className="tier-list">
             {studioFeatures.map((f) => (
@@ -129,7 +91,7 @@ export default function PricingTiers({
             ))}
           </ul>
           <a className="tier-cta" href="/contact/">{strings.ctaStudio}</a>
-          <p className="tier-terms">{strings.priceTermsLine}</p>
+          <p className="tier-terms">Prices in US dollars. Cancel anytime.</p>
         </div>
       </div>
     </div>
