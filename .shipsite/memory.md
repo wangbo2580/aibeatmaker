@@ -1,0 +1,28 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+_(none yet)_
+
+## Product decisions
+- 2026-12-05 · Maker chose build: The [data-play] playback control is always present in the beat-maker result area in every tool state (idle "Your beat lands here", generating, done), disabled u — why: QA blocked again on the same acceptance finding after the previous build added data-play to the play button. A live-browser check on ver_60bf2f57-b6e shows the attribute exists once a beat is ready, but the control is unmounted in the idle (from run_60bf2f57-b6e-infra-qa)
+- 2026-12-05 · Maker chose build: /pricing/ sells exactly the approved pricing contract: the Pro card and every price mention on the page show $9 per month (what checkout charges), never $16.99 — why: QA blocked on 5 findings; three are defects in built pages/spec files: the /pricing/ page displays $16.99 while the approved pricing contract and checkout both charge $9 (a copy defect against the contract, not a repricing question), the pr (from run_964dfcd8-8fe-infra-qa)
+- 2026-12-05 · Pro 的价格以 Monetization Contract 为准：$9/月（checkout 也收 $9）。页面文案（如 $16.99、或"比 SOUNDRAW $16.99 便宜"的表述）若与 $9 冲突，一律按 $9 改页面，绝不反过来改合同或价格。/pricing/ 还必须逐条写明免费层许可：可商用、可上流媒体/DSP 发布（Spotify、TikTok、YouTube）、无按曲目收费 —— 这是 diff-2 的差异化承诺。 — why: run_964dfcd8-8fe-infra-qa 的 honest-selling:price-shown-not-charged 与 diff-2/beat-T8 检查：页面显示 $16.99 与合同矛盾；DSP 条款竞品全部不写，本站承诺写清。 (from run_964dfcd8-8fe-infra-qa)
+
+## Open issues
+- 2026-12-05 · Closed: route-1 jtbd-e2e trap-140-generate-and-hear ("click [data-play]: nothing on the page matches it") — fixed in BeatMaker.tsx: the player row (play button data-play, seek, Download MP3) is mounted in the result bay  — why: Root cause was conditional mounting: generation takes ~10 s on-device while the acceptance sample clicks at 2 s, so the selector matched nothing. recheck_item B1 (QA's own tools check on the deployed copy) and run_build_check both pass on this fix — do not re- (from run_f2c56c4c-363)
+- 2026-12-05 · QA keeps finding: route-1 jtbd-e2e trap-140-generate-and-hear click "[data-play]" — cause identified 2026-12-05: the play control is conditionally mounted (plain-text result area while idle/generating), so the attribute  — why: Live browser on ver_60bf2f57-b6e: [data-play] exists as BUTTON "Play" only after data-state="done"; idle result area is text "Your beat lands here…", so the acceptance sample's click during the ~10 s render matches nothing. (from run_60bf2f57-b6e-infra-qa)
+
+## Lessons
+- 2026-12-05 · Free-plan sites must keep a visible footer link to https://shipsite.ai ("Made with ShipSite.ai") — QA's commerce check (site-outcome:attribution) blocks every page without it; ours lives in SiteChrome.tsx SiteFooter + ui (from run_60bf2f57-b6e)
+- 2026-12-05 · On-device generation takes ~9.6–10.9 s: any acceptance sample or script that clicks [data-play] or "Download MP3" must wait for data-state="done" — a fixed sleep (e.g. 2000 ms) fails against the real duration and is neve — why: run_964dfcd8-8fe-infra-qa: all three samples (trap-140-generate-and-hear, play-toggle, download-mp3) failed at a fixed 2 s wait; the same flows passed when waiting for data-state="done"; duration measured twice in a real browser. (from run_964dfcd8-8fe-infra-qa)
+- 2026-12-05 · Aibeatmaker 设计已定稿为「Amber console」：深青 #0e2a2c 地 + 琥珀 #f4a83c、Anton/Atkinson、音序器步进格签名；首屏即工具（三控件 + Generate），永无登录模态与 token 计数。 — why: 五家竞品全部在生成处挡匿名访客（teardown T1/T9），这是本站唯一必赢点；后续设计与文案不得再给工具加控件或加墙。 (from run_624d3ab4-ab0-design)

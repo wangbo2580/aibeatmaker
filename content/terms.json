@@ -1,0 +1,54 @@
+{
+  "title": "Terms of Service – Aibeatmaker",
+  "description": "The rules for using Aibeatmaker: beats you generate are yours for commercial use, paid plans are billed per the pricing page, and these limits apply.",
+  "h1": "Terms of Service",
+  "heroText": "These terms cover what you may do with Aibeatmaker and the beats you make with it. By using the site you accept them.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "your-beats",
+      "title": "The beats you generate",
+      "body": "When you make a beat online with Aibeatmaker, the audio you export is yours. Use it as royalty free beats in your own music: a trap beat under your vocals, a house track for your release, a lo-fi loop for a video, or any other project. Commercial use is allowed on every plan, including the free tier, and no attribution is required.",
+      "items": [
+        {
+          "title": "What we do not promise",
+          "body": "The maker is a deterministic instrument: the same style, mood and BPM always build the same beat, so two people who happen to pick the same three settings will get the same recording. Paid plans add style variants — extra takes seeded differently on purpose; each variant of the same settings is also repeatable. We do not guarantee your export is a unique recording no one else can produce."
+        },
+        {
+          "title": "Source material is your responsibility",
+          "body": "If you add your own samples, vocals or other third-party material on top of a beat, you are responsible for clearing the rights to that material."
+        }
+      ]
+    },
+    {
+      "id": "plans",
+      "title": "Plans and billing",
+      "body": "Each plan's price, limits and included formats are listed on the pricing page. The free plan's beats run about 60 seconds and download as MP3; the paid tiers add WAV, stems, longer beats, more variants per render and saved projects. Monthly plans renew until you cancel, and yearly plans renew once a year; cancelling stops the next charge but does not refund time already billed. See our refund policy for how refunds are handled."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "What you may not do",
+      "body": "The site is for making beats, not for reselling access to it.",
+      "items": [
+        {
+          "title": "Not allowed",
+          "body": "Automated access that bypasses the site, reselling the service itself, and presenting Aibeatmaker as your own product are not permitted."
+        }
+      ]
+    },
+    {
+      "id": "liability",
+      "title": "Limits of liability",
+      "body": "Aibeatmaker is provided as is, without warranty. We are not liable for lost projects, lost exports or lost profits. The site may change or discontinue features, and this page will say so when it happens."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Aibeatmaker"
+    }
+  }
+}

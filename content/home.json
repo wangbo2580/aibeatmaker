@@ -1,0 +1,262 @@
+{
+  "title": "Aibeatmaker – Free AI Beat Maker Online, No Sign-Up",
+  "description": "Make a trap, lofi or hip-hop beat in your browser and download the MP3 free. No sign-up, no upload, commercial use included. Pick a style, set the BPM, export in seconds.",
+  "h1": "Free AI Beat Maker – Make a Beat Online, No Sign-Up",
+  "heroText": "Pick a style, set the BPM and mood, and Aibeatmaker builds an original instrumental right in your browser. Listen instantly, download the MP3, and release it on Spotify or Apple Music. No sign-up, nothing uploaded, and the commercial license is included free.",
+  "ctas": [
+    {
+      "label": "Generate my beat",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what Pro adds",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three inputs decide the beat. Everything after that is one click.",
+      "steps": [
+        {
+          "title": "Pick style, BPM and mood",
+          "body": "Three settings shape the beat: the style, the tempo and the mood. No music theory needed."
+        },
+        {
+          "title": "Play it back instantly",
+          "body": "The beat renders in your browser and plays right away. Press play, decide fast, move on."
+        },
+        {
+          "title": "Download the MP3",
+          "body": "Export the finished beat as a 60-second stereo MP3, free, and it is yours to build a song on. What the license covers is in the questions below, and line by line in the [licensing guide](/license/)."
+        }
+      ]
+    },
+    {
+      "id": "styles",
+      "title": "Styles the ai beat generator knows",
+      "body": "Each style changes the drums, the bass and the melody behind your vocals.",
+      "items": [
+        {
+          "title": "Trap beat",
+          "body": "Rolling hi-hats, hard-hitting snare placement and sliding 808 bass built for hard, fast rap flows."
+        },
+        {
+          "title": "Drill",
+          "body": "Sparse drums and sliding 808s at a driving 140–150 BPM, the pocket UK and New York drill flows are written on."
+        },
+        {
+          "title": "House",
+          "body": "Four-on-the-floor kick, driving bass and bright chords at 120–128 BPM for hooks, choruses and dance cuts."
+        },
+        {
+          "title": "Lo-Fi Hip-Hop",
+          "body": "Soft, dusty drums around 80 BPM with a relaxed swing — the classic beat to write to in the evening."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What this ai beat maker does and does not do",
+      "body": "Honest limits, so you know exactly what you get before you build a song on it.",
+      "items": [
+        {
+          "title": "Original and royalty-free",
+          "body": "No sample pack is replayed: every pattern is composed for your settings, so no third-party copyright claim comes with the file."
+        },
+        {
+          "title": "Rules-based, not a cloud model",
+          "body": "Beats are composed by a music engine running on your device, not by a cloud deep-learning model. That is why it is free, instant and works offline, and why we say so plainly."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Frequently asked questions",
+      "body": "The questions artists ask before their first download, answered below."
+    },
+    {
+      "id": "bpm",
+      "title": "BPM ranges that work",
+      "body": "The tempo ranges each style is built around. Set any BPM you like; these are the pockets that sound most natural.",
+      "table": {
+        "caption": "Typical tempo per style",
+        "columns": [
+          "Style",
+          "Typical BPM",
+          "Feel"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Trap",
+              "130–160",
+              "Hard, rolling hi-hats"
+            ],
+            "status": "working",
+            "recordKey": "bpm-trap",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://site.example/"
+          },
+          {
+            "cells": [
+              "Drill",
+              "140–150",
+              "Sliding 808s, sparse drums"
+            ],
+            "status": "working",
+            "recordKey": "bpm-drill",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://site.example/"
+          },
+          {
+            "cells": [
+              "House",
+              "120–128",
+              "Four-on-the-floor, driving bass"
+            ],
+            "status": "working",
+            "recordKey": "bpm-house",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://site.example/"
+          },
+          {
+            "cells": [
+              "Lofi",
+              "60–85",
+              "Soft, relaxed, dusty"
+            ],
+            "status": "working",
+            "recordKey": "bpm-lofi",
+            "observedAt": "2026-12-05",
+            "sourceUrl": "https://site.example/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "uses",
+      "title": "What you can do with a free beat",
+      "body": "Artists use these beats at different points of writing a record. All of them work with the same free download.",
+      "items": [
+        {
+          "title": "Freestyle practice",
+          "body": "Run your verses over a fresh loop every session without buying a beat each time. Freestyle practice is the cheapest way to find which flows actually land."
+        },
+        {
+          "title": "Writing against real drums",
+          "body": "Write hooks and verses against a finished instrumental instead of a metronome. Hearing your words over real drums changes what you keep and what you cut."
+        },
+        {
+          "title": "Demo before you buy",
+          "body": "Send a producer or a collaborator a beat you made in two minutes as the reference for the sound you want, before anyone books studio time."
+        },
+        {
+          "title": "Test a new style",
+          "body": "Try a style you have never rapped on. A drill pattern at 145 BPM behaves nothing like a house groove at 124, and the fastest way to learn that is to rap over both."
+        }
+      ]
+    },
+    {
+      "id": "from-beat-to-release",
+      "title": "From beat to release",
+      "body": "From an empty page to a released track, the beat takes minutes. The rest is your part.",
+      "steps": [
+        {
+          "title": "Generate your beat",
+          "body": "Set style, BPM and mood until the loop fits your song, then download the MP3. No sign-up sits in the way."
+        },
+        {
+          "title": "Record your vocals",
+          "body": "Play the MP3 in any recording app and record your verse over it. Because the beat is an instrumental, your voice sits on top without masking."
+        },
+        {
+          "title": "Regenerate if the pocket is wrong",
+          "body": "If the take needs a different pocket, come back, change the tempo or mood and render again at no cost."
+        },
+        {
+          "title": "Release the song",
+          "body": "Release the finished song on Spotify, Apple Music or anywhere else. The commercial license that came with the download covers it."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is every render different?",
+      "answer": "Not exactly: the engine is deterministic. One render of the same style, mood and BPM always builds the same beat, so you can note your settings and come back to the same take. For a different result, change any one of the three settings — even one BPM step gives you a new take. The style variants the paid plans add are the one exception, and a deliberate one: each variant is seeded differently on purpose, and each of those takes is just as repeatable."
+    },
+    {
+      "question": "Can I release songs on Spotify and Apple Music?",
+      "answer": "Yes. Every download carries a commercial license at no extra cost: put your vocals on the beat, release the track and keep your royalties. The details live in the [licensing guide](/license/) and the [terms of service](/terms/)."
+    },
+    {
+      "question": "Do I need to sign up or install anything?",
+      "answer": "No sign-up, no install, no upload. Open the page, generate a beat and download the MP3. The paid plans only add formats, length and saved projects, which you can compare on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "Does my audio or my song leave my device?",
+      "answer": "No. The beat is composed and played back entirely in your browser, and your recordings stay on your machine. Nothing you do here is uploaded anywhere, as the [privacy policy](/privacy/) states."
+    },
+    {
+      "question": "Something in a beat sounds off. What do I do?",
+      "answer": "Change one setting slightly — a small BPM step or the other mood — and the engine composes a different beat. If a result keeps sounding wrong, describe the settings and what you expected through the form on the [contact page](/contact/) and we will look into it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Aibeatmaker",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "description": "Free AI beat maker that generates original trap, lofi and hip-hop instrumentals in your browser and exports downloadable MP3s with a commercial license.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "19",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I use the beats for commercial release?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every beat you download carries a commercial license at no extra cost, on the free plan included."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to sign up or install anything?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Aibeatmaker works in your browser with no sign-up, no download and no upload of your files."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-05T13:40:30.164Z",
+  "assets": {
+    "/images/contact-desk.png": {
+      "path": "/images/contact-desk.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#141319",
+        "#834451",
+        "#292936",
+        "#371d22",
+        "#7e6582"
+      ],
+      "contentDescription": "Close-up of tattooed hands playing a drum machine with colorful illuminated pads and a small screen; the person wears a houndstooth vest and striped pants while seated.",
+      "subjectTags": [
+        "drum-machine",
+        "pad-controller",
+        "hands",
+        "music-production",
+        "tattoos",
+        "close-up"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T13:40:30.164Z",
+      "sourceEtag": "ec429c8b95d22c232d9e97cdb7ad899e"
+    },
+    "/images/hero-studio.png": {
+      "path": "/images/hero-studio.png",
+      "width": 1880,
+      "height": 1251,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#27231f",
+        "#2b2722",
+        "#54362b",
+        "#46332a",
+        "#353635"
+      ],
+      "contentDescription": "A dimly lit home studio desk at night with an open laptop showing a webpage, a lit desk lamp, a mouse, speakers, and shelf items under warm ambient light.",
+      "subjectTags": [
+        "home-studio",
+        "desk",
+        "laptop",
+        "lamp",
+        "night",
+        "warm-light"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 72,
+      "suitableRoles": [
+        "atmospheric-background",
+        "hero-subject",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T13:40:30.164Z",
+      "sourceEtag": "5ccccba71d1d2919287e05a126dd769b"
+    },
+    "/images/pricing-desk.png": {
+      "path": "/images/pricing-desk.png",
+      "width": 1880,
+      "height": 1124,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#473b33",
+        "#694a3b",
+        "#563d32",
+        "#393835",
+        "#878681"
+      ],
+      "contentDescription": "Overhead view of a wooden desk with a turntable and vinyl record, black headphones, a laptop running audio editing software, two black speakers, and a white mouse, with a stool below.",
+      "subjectTags": [
+        "turntable",
+        "laptop",
+        "headphones",
+        "speakers",
+        "desk",
+        "music-production"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T13:40:30.164Z",
+      "sourceEtag": "e205016df84bbe7baf482431ef39def1"
+    },
+    "/images/release-night.png": {
+      "path": "/images/release-night.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#232e3a",
+        "#1e2c39",
+        "#28313a",
+        "#37393d",
+        "#2c364a"
+      ],
+      "contentDescription": "A crowded club at night seen from behind the audience, silhouetted heads in the foreground with warm stage light and colored beams over a bar area.",
+      "subjectTags": [
+        "club",
+        "crowd",
+        "night",
+        "stage-light",
+        "concert",
+        "silhouette"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "atmospheric-background",
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T13:40:30.164Z",
+      "sourceEtag": "7f4d0ea70d881ac859b342bda318ac3a"
+    },
+    "/images/style-console.png": {
+      "path": "/images/style-console.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#262626",
+        "#1b1b1b",
+        "#3a3a3a",
+        "#464645",
+        "#2f3030"
+      ],
+      "contentDescription": "Close-up of mixing console faders in a shallow-depth-of-field shot, with metallic fader caps in focus against blurred black console channels.",
+      "subjectTags": [
+        "mixing-console",
+        "faders",
+        "close-up",
+        "audio",
+        "studio",
+        "monochrome"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "atmospheric-background",
+        "hero-subject",
+        "section-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T13:40:30.164Z",
+      "sourceEtag": "0ffaab9805e7a957c63a1cf6f0ea80df"
+    },
+    "/images/use-booth.png": {
+      "path": "/images/use-booth.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A young man with two-tone hair sings into a condenser microphone at a home studio desk, with studio monitors, a MIDI keyboard, a computer display, and guitars visible in the background.",
+      "subjectTags": [
+        "rapper",
+        "microphone",
+        "home-studio",
+        "recording",
+        "monitors",
+        "midi-keyboard"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T13:40:30.164Z",
+      "sourceEtag": "88796baf3fe00d1cc6625812b1eecbd4"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-05T13:40:30.164Z"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "title": "Refund Policy – Aibeatmaker",
+  "description": "How to cancel a paid plan on Aibeatmaker and how to request a refund: write through the contact form with your payment details and the reason.",
+  "h1": "Refund Policy",
+  "heroText": "Aibeatmaker sells monthly and yearly plans for making beats online. This page explains how cancelling and refunds work.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling a plan",
+      "body": "You can cancel at any time. Cancelling stops future charges; your plan keeps working until the end of the period you already paid for, and no refund is due for time you have used. Beats you already exported stay yours under their commercial license, on every tier."
+    },
+    {
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Write to us through the contact form and include the email address you paid with, the date of the charge and the reason. We review every request and reply within a few working days. First purchases carry a 14-day window: write within 14 days of your first charge and we refund it, including when the plan simply did not do what you needed. Outside that window, refunds are most likely for duplicate charges, charges made after you cancelled, or a plan that clearly did not work as described.",
+      "items": [
+        {
+          "title": "What refunds usually do not cover",
+          "body": "Change of mind after substantial use beyond the 14-day first-purchase window, and charges where the plan delivered what the pricing page described."
+        }
+      ]
+    },
+    {
+      "id": "failed-payments",
+      "title": "Charge problems",
+      "body": "If a payment failed but you were still charged, contact us the same way. We will confirm the payment record on our side and refund any amount taken in error."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Aibeatmaker"
+    }
+  }
+}
