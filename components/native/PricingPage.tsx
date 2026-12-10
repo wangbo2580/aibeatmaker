@@ -1,6 +1,7 @@
 import { Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { PageBody, Table } from "./PageBody";
+import { RichBody } from "./RichBody";
 import PricingTiers from "./PricingTiers";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
@@ -37,7 +38,7 @@ const STUDIO_FEATURES = [
 function renderSection(s: PageSection, faqNodes: React.ReactNode, t: ReturnType<typeof uiStringsFor>) {
   if (s.id === "faq") {
     return (
-      <Section key={s.id} id={s.id} title={s.title} lead={s.body} band>
+      <Section key={s.id} id={s.id} title={s.title} lead={s.body ? <RichBody text={s.body} /> : undefined} band>
         {faqNodes}
       </Section>
     );
@@ -47,7 +48,7 @@ function renderSection(s: PageSection, faqNodes: React.ReactNode, t: ReturnType<
     // the same facts the copy states, so the bullets are not printed twice.
     return (
       <Section key={s.id} id={s.id} title={s.title}>
-        <p>{s.body}</p>
+        <p><RichBody text={s.body} /></p>
         <PricingTiers
           strings={t}
           freeFeatures={FREE_FEATURES}
@@ -59,7 +60,7 @@ function renderSection(s: PageSection, faqNodes: React.ReactNode, t: ReturnType<
   }
   return (
     <Section key={s.id} id={s.id} title={s.title} band={s.id === "trust"}>
-      {s.body ? <p>{s.body}</p> : null}
+      {s.body ? <p><RichBody text={s.body} /></p> : null}
       {s.table ? <Table table={s.table} /> : null}
     </Section>
   );
@@ -72,7 +73,7 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
       {content.faq.map((f) => (
         <div key={f.question} className="ss-faq-item">
           <dt>{f.question}</dt>
-          <dd>{f.answer}</dd>
+          <dd><RichBody text={f.answer} /></dd>
         </div>
       ))}
     </dl>
@@ -84,7 +85,7 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
       </a>
       <SiteHeader config={config} path={route.path} />
       <main id="main">
-        <Section level={1} title={content.h1} lead={content.heroText} />
+        <Section level={1} title={content.h1} lead={<RichBody text={content.heroText} />} className="ss-hero" />
         {content.sections.map((s) => renderSection(s, faqNodes, t))}
       </main>
       <SiteFooter config={config} />

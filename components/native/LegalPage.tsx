@@ -2,6 +2,7 @@ import type { PageContent, SiteConfig } from "@/lib/content";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Section, Closing } from "@/components/Layout";
 import { PageBody } from "./PageBody";
+import { RichBody } from "./RichBody";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 // Shared shell for the legal documents (privacy, terms, refund) and the
@@ -27,7 +28,7 @@ export default function LegalPage({
       </a>
       <SiteHeader config={config} path={path} />
       <main id="main">
-        <Section level={1} title={content.h1} lead={content.heroText} />
+        <Section level={1} title={content.h1} lead={<RichBody text={content.heroText} />} />
         <PageBody sections={content.sections} faq={content.faq} />
         <Closing
           title={t.closingTitle}

@@ -5,6 +5,7 @@
 // across the container. The FAQ is its own section at the end.
 import { Section, Points, Cards, pointColumns } from "@/components/Layout";
 import type { PageSection, PageImage, PageTable } from "@/lib/content";
+import { RichBody } from "./RichBody";
 
 function Figure({ image }: { image: PageImage }) {
   return (
@@ -73,7 +74,7 @@ export function PageBody({ sections, faq, faqTitle = "Questions people ask" }: {
     <>
       {sections.map((s) =>
         s.id === "faq" && s.title ? (
-          <Section key={s.id} id={s.id} title={s.title} lead={s.body} band>
+          <Section key={s.id} id={s.id} title={s.title} lead={s.body ? <RichBody text={s.body} /> : undefined} band>
             <dl className="ss-faq">
               {(faqList.length
                 ? faqList
@@ -81,22 +82,22 @@ export function PageBody({ sections, faq, faqTitle = "Questions people ask" }: {
               ).map((f) => (
                 <div key={f.question} className="ss-faq-item">
                   <dt>{f.question}</dt>
-                  <dd>{f.answer}</dd>
+                  <dd><RichBody text={f.answer} /></dd>
                 </div>
               ))}
             </dl>
           </Section>
         ) : (
           <Section key={s.id} id={s.id} title={s.title} aside={s.image ? <Figure image={s.image} /> : undefined}>
-            {s.body ? <p>{s.body}</p> : null}
+            {s.body ? <p><RichBody text={s.body} /></p> : null}
             {s.steps?.length ? (
               <Points
                 ordered
-                items={s.steps.map((st) => ({ title: st.title, text: st.body }))}
+                items={s.steps.map((st) => ({ title: st.title, text: <RichBody text={st.body} /> }))}
               />
             ) : null}
             {s.items?.length ? (
-              <Points items={s.items.map((it) => ({ title: it.title, text: it.body }))} />
+              <Points items={s.items.map((it) => ({ title: it.title, text: <RichBody text={it.body} /> }))} />
             ) : null}
             {s.table ? <Table table={s.table} /> : null}
             {s.video ? (

@@ -461,6 +461,10 @@ input[type="range"]:hover::-webkit-slider-thumb { background: #f7c35c; }
 /* ---- Layout-primitive surfaces this site styles: figures, tables, FAQ,
        the pricing tiers and the document headings. ---- */
 .ss-section h1 { font-size: var(--type-display); line-height: 1.1; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+/* The home's first screen: the h1 section sits tight so the tool console
+   and its Generate button stay on the first desktop screen. */
+.ss-hero { padding-block: clamp(16px, 3vw, 32px) 0; }
+.ss-hero .ss-lead { font-size: var(--type-body, 1rem); line-height: 1.5; }
 .ss-section h2 { font-size: var(--type-title); line-height: 1.25; margin: 0; text-wrap: balance; }
 .ss-section h3 { font-size: var(--type-heading); margin: 0; }
 .ss-lead { color: var(--text-muted); font-size: var(--type-lead); line-height: 1.55; max-width: 62ch; text-wrap: pretty; }

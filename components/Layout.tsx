@@ -104,7 +104,8 @@ ${INDEXED_SECTIONS} .ss-points[data-columns="3"]{grid-template-columns:repeat(2,
 .ss-index>.ss-container{display:grid;${RAIL}}
 .ss-index-nav{grid-column:2;max-width:18rem;max-height:calc(100vh - var(--ss-sticky-top,96px) - 32px);overflow-y:auto;pointer-events:auto}
 }
-@media (max-width:1023px){.ss-header-drawer .navlink{white-space:normal;overflow-wrap:anywhere;min-height:40px}.ss-header-drawer{max-width:calc(100vw - 32px)}.ss-header-menu>summary{width:44px;justify-content:center}}
+.ss-header-menu:not([open]) .ss-header-drawer{display:none}
+@media (max-width:1023px){.ss-header-nav{display:none}.ss-header-actions{margin-inline-start:auto}.ss-header-menu{display:block}.ss-header-drawer .navlink{white-space:normal;overflow-wrap:anywhere;min-height:40px}.ss-header-drawer{max-width:calc(100vw - 32px)}.ss-header-menu>summary{width:44px;justify-content:center}}
 
 /* ---- Buttons and tier CTAs keep their own ink wherever they sit ---- */
 .ss-section a.btn, .ss-section a.tier-cta { text-decoration: none; }

@@ -1,6 +1,7 @@
 import { Section, Closing } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { PageBody } from "./PageBody";
+import { RichBody } from "./RichBody";
 import BeatMaker from "./BeatMaker";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
@@ -17,7 +18,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
       </a>
       <SiteHeader config={config} path={route.path} />
       <main id="main">
-        <Section level={1} title={content.h1} lead={content.heroText} />
+        <Section level={1} title={content.h1} lead={<RichBody text={content.heroText} />} className="ss-hero" />
         <Section id="beat-maker-tool">
           <BeatMaker strings={t} />
         </Section>
