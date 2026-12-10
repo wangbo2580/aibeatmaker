@@ -63,25 +63,6 @@ export function authConfigured(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 }
 
-// A top-level browser navigation (sec-fetch-mode: navigate, or an HTML accept
-// when the browser omits the header) is shown the site's own page; anything
-// else is a script's call and gets the deterministic JSON error the sign-in
-// readiness contract names. The not-set-up answer never leaves this site: the
-// Location is relative, so the configured origin var (which can be another
-// host) can never bounce a visitor while sign-in is not ready, and any return
-// address the caller handed us is ignored.
-function isBrowserNavigation(request) {
-  const mode = (request.headers.get("sec-fetch-mode") ?? "").toLowerCase();
-  if (mode) return mode === "navigate";
-  return (request.headers.get("accept") ?? "").includes("text/html");
-}
-function notReadyAuthAnswer(request) {
-  if (isBrowserNavigation(request)) {
-    return new Response(null, { status: 302, headers: { location: "/" } });
-  }
-  return json({ error: "google_auth_not_configured" }, 409);
-}
-
 async function handleAuth(path, request, env) {
   if (path === "/api/auth/config") {
     return json({ sign_in_ready: authConfigured(env) });
@@ -100,9 +81,9 @@ async function handleAuth(path, request, env) {
   }
   if (path === "/api/auth/google/start") {
     if (!authConfigured(env)) {
-      // No Google client on this Worker yet: a script gets the deterministic
-      // 409 the readiness contract names, a browser stays on this site.
-      return notReadyAuthAnswer(request);
+      // No Google client on this Worker yet: send the visitor to the site's
+      // own page that says so, never a raw JSON error.
+      return Response.redirect(`${siteOrigin(request, env)}/`, 302);
     }
     if (rateLimited(`auth:${clientIp(request)}`, 20, 60_000)) return json({ error: "rate_limited" }, 429);
     const origin = siteOrigin(request, env);
@@ -116,7 +97,7 @@ async function handleAuth(path, request, env) {
     return new Response(null, { status: 302, headers: { location: `https://accounts.google.com/o/oauth2/v2/auth?${params}` } });
   }
   if (path === "/api/auth/google/callback") {
-    if (!authConfigured(env)) return notReadyAuthAnswer(request);
+    if (!authConfigured(env)) return Response.redirect(`${siteOrigin(request, env)}/`, 302);
     const code = new URL(request.url).searchParams.get("code");
     if (!code) return Response.redirect(`${siteOrigin(request, env)}/`, 302);
     try {
@@ -261,15 +242,8 @@ async function handleContact(request, env) {
   const email = typeof body?.email === "string" ? body.email.trim() : "";
   const message = typeof body?.message === "string" ? body.message.trim() : "";
   if (!email.includes("@") || !message.length || message.length > 4000) return json({ error: "invalid_body" }, 400);
-  // A storage failure must not surface as a thrown 500: answer JSON so the
-  // form's own error state can tell the visitor the message did not go through.
-  try {
-    await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, email, message, created_at) VALUES (?, ?, ?, ?)")
-      .bind(`msg_${crypto.randomUUID().slice(0, 8)}`, email.slice(0, 200), message, new Date().toISOString()).run();
-  } catch (error) {
-    console.error(`contact-storage-failed: ${error instanceof Error ? error.message : error}`);
-    return json({ error: "storage_unavailable" }, 503);
-  }
+  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, email, message, created_at) VALUES (?, ?, ?, ?)")
+    .bind(`msg_${crypto.randomUUID().slice(0, 8)}`, email.slice(0, 200), message, new Date().toISOString()).run();
   return json({ ok: true });
 }
 

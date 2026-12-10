@@ -8,8 +8,6 @@
 import "./globals.css";
 
 import type { Metadata } from "next";
-import Analytics from "@/components/site/Analytics";
-import AnalyticsTags from "@/components/site/AnalyticsTags";
 import { siteConfig, isPreviewDeployment } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -22,11 +20,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <>
-      <AnalyticsTags />
-      <Analytics />
-      {children}
-    </>
-  );
+  return children;
 }

@@ -1,11 +1,11 @@
 {
   "name": "Aibeatmaker",
   "short_name": "Aibeatmaker",
-  "description": "Make an original trap or hip-hop beat right in your browser. No sign-up, no upload — pick a style, press play, and download your MP3 free.",
+  "description": "Make a trap, drill, house or lo-fi beat in your browser. Generate instantly, listen, and download a free MP3 — no sign-up, no upload, works on your phone.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#0e2a2c",
-  "theme_color": "#0e2a2c",
+  "background_color": "#101318",
+  "theme_color": "#101318",
   "icons": [
     {
       "src": "/favicon.svg",

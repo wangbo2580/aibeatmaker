@@ -1,119 +1,114 @@
-import { Fragment, type ReactNode } from "react";
-import type { PageContent, PageSection } from "@/lib/content";
+// The long copy below the first screen, rendered from content/<page>.json in
+// the array's order (the owner reorders sections from the Studio; the page
+// never places them by id). Each section is a Layout Section: prose reads in
+// an 80ch column, a table or figure sits beside it, steps and points spread
+// across the container. The FAQ is its own section at the end.
+import { Section, Points, Cards, pointColumns } from "@/components/Layout";
+import type { PageSection, PageImage, PageTable } from "@/lib/content";
 
-// Shared renderer for the long copy below a page's first screen. Sections
-// render in the array's order from content/<key>.json; the FAQ list hangs off
-// the section whose id is "faq" so the owner can move it without touching code.
-
-/** Render the copy's [label](href) markdown links and **bold** as real elements. */
-function MdText({ text }: { text: string }) {
-  const parts = text.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g);
+function Figure({ image }: { image: PageImage }) {
   return (
-    <>
-      {parts.map((part, i) => {
-        const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-        if (link) {
-          return (
-            <a key={i} href={link[2]}>
-              {link[1]}
-            </a>
-          );
-        }
-        const bold = part.match(/^\*\*([^*]+)\*\*$/);
-        if (bold) return <strong key={i}>{bold[1]}</strong>;
-        return <Fragment key={i}>{part}</Fragment>;
-      })}
-    </>
+    <figure className="ss-figure">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={image.src} alt={image.alt} loading="lazy" />
+      {image.caption ? <figcaption>{image.caption}</figcaption> : null}
+      {image.credit ? (
+        <figcaption className="ss-credit">
+          {image.credit}
+          {image.sourceUrl ? (
+            <>
+              {" — "}
+              <a href={image.sourceUrl} rel="noopener noreferrer">
+                source
+              </a>
+            </>
+          ) : null}
+        </figcaption>
+      ) : null}
+    </figure>
   );
 }
 
-export function CopyText({ text }: { text: string }) {
-  return <MdText text={text} />;
-}
-
-export function SectionBody({ section }: { section: PageSection }) {
-  if (!section.body) return null;
+function Table({ table }: { table: PageTable }) {
   return (
-    <p className="sec-body">
-      <MdText text={section.body} />
-    </p>
+    <div className="ss-tablewrap">
+      <table className="ss-table">
+        {table.caption ? <caption>{table.caption}</caption> : null}
+        <thead>
+          <tr>
+            {table.columns.map((c) => (
+              <th key={c} scope="col">
+                {c}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row, i) => (
+            <tr key={i}>
+              {row.cells.map((cell, j) =>
+                j === 0 ? <th key={j} scope="row">{cell}</th> : <td key={j}>{cell}</td>,
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {table.lastCheckedAt ? (
+        <p className="ss-tablenote">
+          Checked <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>
+        </p>
+      ) : null}
+    </div>
   );
 }
 
-export function PageBody({ content }: { content: PageContent }): ReactNode {
+/** The page's sections, in content order, plus its FAQ when it has one. */
+export function PageBody({ sections, faq, faqTitle = "Questions people ask" }: {
+  sections: PageSection[];
+  faq?: { question: string; answer: string }[];
+  faqTitle?: string;
+}) {
+  const faqList = faq ?? [];
   return (
     <>
-      {content.sections.map((section) => (
-        <section key={section.id} id={section.id} className="ss-section" aria-labelledby={`${section.id}-h`}>
-          <div className="wrap">
-            <h2 id={`${section.id}-h`}>{section.title}</h2>
-            <SectionBody section={section} />
-            {section.steps ? (
-              <ol className="stepgrid">
-                {section.steps.map((step) => (
-                  <li key={step.title} className="step">
-                    <h3>{step.title}</h3>
-                    <p>
-                      <MdText text={step.body} />
-                    </p>
-                  </li>
-                ))}
-              </ol>
-            ) : null}
-            {section.items ? (
-              <div className="pointgrid">
-                {section.items.map((item) => (
-                  <div key={item.title} className="point">
-                    <h3>{item.title}</h3>
-                    <p>
-                      <MdText text={item.body} />
-                    </p>
-                  </div>
-                ))}
-              </div>
-            ) : null}
-            {section.table ? (
-              <>
-                <div className="tablewrap">
-                  <table className="ss-table">
-                    {section.table.caption ? <caption>{section.table.caption}</caption> : null}
-                    <thead>
-                      <tr>
-                        {section.table.columns.map((col) => (
-                          <th key={col} scope="col">
-                            {col}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {section.table.rows.map((row) => (
-                        <tr key={row.cells.join("|")}>
-                          {row.cells.map((cell, ci) => (
-                            <td key={ci}>{cell}</td>
-                          ))}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+      {sections.map((s) =>
+        s.id === "faq" && s.title ? (
+          <Section key={s.id} id={s.id} title={s.title} lead={s.body} band>
+            <dl className="ss-faq">
+              {(faqList.length
+                ? faqList
+                : [{ question: faqTitle, answer: "" }]
+              ).map((f) => (
+                <div key={f.question} className="ss-faq-item">
+                  <dt>{f.question}</dt>
+                  <dd>{f.answer}</dd>
                 </div>
-              </>
+              ))}
+            </dl>
+          </Section>
+        ) : (
+          <Section key={s.id} id={s.id} title={s.title} aside={s.image ? <Figure image={s.image} /> : undefined}>
+            {s.body ? <p>{s.body}</p> : null}
+            {s.steps?.length ? (
+              <Points
+                ordered
+                items={s.steps.map((st) => ({ title: st.title, text: st.body }))}
+              />
             ) : null}
-            {section.id === "faq" && content.faq ? (
-              <div className="faq">
-                {content.faq.map((item) => (
-                  <details key={item.question} className="faq-item">
-                    <summary>{item.question}</summary>
-                    <p>
-                      <MdText text={item.answer} />
-                    </p>
-                  </details>
-                ))}
-              </div>
+            {s.items?.length ? (
+              <Points items={s.items.map((it) => ({ title: it.title, text: it.body }))} />
             ) : null}
-          </div>
-        </section>
-      ))}
+            {s.table ? <Table table={s.table} /> : null}
+            {s.video ? (
+              <p>
+                <a href={s.video.src} className="ss-quietlink">{s.video.title}</a>
+              </p>
+            ) : null}
+          </Section>
+        ),
+      )}
     </>
   );
 }
+
+export { Figure, Table, pointColumns };

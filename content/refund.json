@@ -1,36 +1,107 @@
 {
-  "title": "Refund Policy – Aibeatmaker",
-  "description": "How to cancel a paid plan on Aibeatmaker and how to request a refund: write through the contact form with your payment details and the reason.",
-  "h1": "Refund Policy",
-  "heroText": "Aibeatmaker sells monthly and yearly plans for making beats online. This page explains how cancelling and refunds work.",
-  "ctas": [],
+  "title": "Refund Policy | Aibeatmaker",
+  "description": "How refunds work on Aibeatmaker paid plans: when you can ask for one, how to request it through the site, and what happens after you cancel.",
+  "h1": "Aibeatmaker Refund Policy",
+  "heroText": "Paid plans on Aibeatmaker are month-to-month or yearly, and both can be cancelled at any time. If a plan charge did not work out for you, this page explains when you can ask for a refund and how to request one.",
+  "ctas": [
+    {
+      "label": "Contact support",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "cancelling",
-      "title": "Cancelling a plan",
-      "body": "You can cancel at any time. Cancelling stops future charges; your plan keeps working until the end of the period you already paid for, and no refund is due for time you have used. Beats you already exported stay yours under their commercial license, on every tier."
-    },
-    {
-      "id": "how-to-request",
-      "title": "How to request a refund",
-      "body": "Write to us through the contact form and include the email address you paid with, the date of the charge and the reason. We review every request and reply within a few working days. First purchases carry a 14-day window: write within 14 days of your first charge and we refund it, including when the plan simply did not do what you needed. Outside that window, refunds are most likely for duplicate charges, charges made after you cancelled, or a plan that clearly did not work as described.",
+      "id": "when-you-can-request",
+      "title": "When you can ask",
+      "body": "You can request a refund within 14 days of a charge you did not intend: a renewal you forgot to cancel, an accidental double charge, or a plan that does not do what this site says it does. Refunds are handled case by case through the contact form, and the request should reach us within 14 days of the charge.",
       "items": [
         {
-          "title": "What refunds usually do not cover",
-          "body": "Change of mind after substantial use beyond the 14-day first-purchase window, and charges where the plan delivered what the pricing page described."
+          "title": "Accidental renewals",
+          "body": "If you cancelled later than you meant to, say so in your message. A renewal charged within the last 14 days can be refunded once, and the plan runs to the end of the period you paid for."
+        },
+        {
+          "title": "Double charges",
+          "body": "Two charges for the same plan in one billing cycle are refunded in full. This happens most often when a payment failed halfway and the retry went through."
+        },
+        {
+          "title": "The plan misbehaves",
+          "body": "If beats stop exporting, or a paid plan does not deliver what the pricing page promises, message us within 14 days and you get your money back for that period."
         }
       ]
     },
     {
-      "id": "failed-payments",
-      "title": "Charge problems",
-      "body": "If a payment failed but you were still charged, contact us the same way. We will confirm the payment record on our side and refund any amount taken in error."
+      "id": "what-is-not-refundable",
+      "title": "What is not refunded",
+      "body": "A charge older than 14 days, and a period you used normally, are not refunded. This keeps the policy simple and the same for everyone.",
+      "items": [
+        {
+          "title": "Old charges",
+          "body": "Past the 14-day window a renewal is treated as an accepted charge. Cancel any time to stop the next one from being taken."
+        },
+        {
+          "title": "Partly used periods",
+          "body": "A month where you exported beats as usual is a period you got what you paid for, so a mid-period refund is not offered outside the three cases above."
+        }
+      ]
+    },
+    {
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Refunds are requested through the contact form on this site, not by any other channel. Include the plan you paid for, the date of the charge and the last four digits of the card, so the request can be matched to a payment.",
+      "steps": [
+        {
+          "title": "Write through the contact form",
+          "body": "Open the contact page and use the message form. No sign-up or account is needed to use it."
+        },
+        {
+          "title": "Name the charge",
+          "body": "Give the plan (Pro or Studio, monthly or yearly), the amount and the date it was taken."
+        },
+        {
+          "title": "Send and wait for confirmation",
+          "body": "You get a reply confirming the outcome. Approved refunds go back to the original card and usually appear within 5 to 10 business days."
+        }
+      ]
+    },
+    {
+      "id": "after-cancellation",
+      "title": "Cancelling and what stays yours",
+      "body": "Cancelling stops future charges. Your plan stays active to the end of the paid period, and every beat you exported during it stays yours under the site's license, including commercial use.",
+      "items": [
+        {
+          "title": "Beats already exported",
+          "body": "An MP3 or WAV of a drum pattern, a lofi beat or any other style you made online during a paid period keeps its full license even after the plan ends."
+        },
+        {
+          "title": "Saved projects",
+          "body": "Projects saved on a paid plan stop being editable once the period ends. Export the ones you want to keep before cancelling."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I get a refund if I forgot to cancel my subscription?",
+      "answer": "Yes. A renewal charged within the last 14 days can be refunded once. Send the request through the contact form with the plan name and charge date. The plan stays active to the end of the period you paid for, so nothing already exported is lost."
+    },
+    {
+      "question": "Do I need an account to request a refund?",
+      "answer": "No. Requests go through the contact form, which works without a sign-up. You only need the plan name, the charge amount and the date so the payment can be found."
+    },
+    {
+      "question": "I make beats online on the free tool. Does this policy apply to me?",
+      "answer": "No. The free beat maker in your browser has nothing to charge and no sign-up, so there is nothing to refund. This policy covers Pro and Studio plans only."
+    },
+    {
+      "question": "Can I still sell my music after cancelling?",
+      "answer": "Yes. Beats exported during a paid period keep their license, including commercial use, after you cancel. What ends is the ability to make new paid exports and to open saved projects, not the rights to what you already downloaded."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund Policy",
+    "name": "Aibeatmaker Refund Policy",
     "publisher": {
       "@type": "Organization",
       "name": "Aibeatmaker"

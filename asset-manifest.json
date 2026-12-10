@@ -7,20 +7,15 @@
     "/images/style-console.png",
     "/images/use-booth.png",
     "/images/vision-manifest.json",
-    "/images/entities/bpm-trap.svg",
-    "/images/entities/bpm-drill.svg",
-    "/images/entities/bpm-boombap.svg",
-    "/images/entities/bpm-lofi.svg",
-    "/images/entities/bpm-rnb.svg",
-    "/images/entities/pro-annual.svg",
-    "/images/entities/studio-annual.svg",
-    "/images/entities/cmp-price.svg",
-    "/images/entities/cmp-yearly.svg",
     "/images/entities/cmp-length.svg",
     "/images/entities/cmp-formats.svg",
     "/images/entities/cmp-variants.svg",
     "/images/entities/cmp-projects.svg",
-    "/images/entities/cmp-license.svg"
+    "/images/entities/cmp-mixdown.svg",
+    "/images/entities/soundraw-license.svg",
+    "/images/entities/suno-pricing.svg",
+    "/images/entities/beatoven-home.svg",
+    "/images/entities/uspto-ai.svg"
   ],
   "missing": []
 }

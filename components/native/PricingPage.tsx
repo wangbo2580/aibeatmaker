@@ -1,58 +1,91 @@
-import type { PageContent, SiteConfig } from "@/lib/content";
+import { Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { PageBody, CopyText } from "@/components/native/PageBody";
-import PricingTiers from "@/components/native/PricingTiers";
+import { PageBody, Table } from "./PageBody";
+import PricingTiers from "./PricingTiers";
 import { uiStringsFor } from "@/lib/ui-strings";
+import type { NativeRouteProps } from "./registry";
+import type { PageSection } from "@/lib/content";
 
-export default function PricingPage({ content, config }: { content: PageContent; config: SiteConfig }) {
+// The tier card feature lists, from the approved pricing copy: the free
+// card spells out the license promise line by line (commercial use, release
+// to streaming platforms, no per-track fees), Pro and Studio state what the
+// extra money buys.
+const FREE_FEATURES = [
+  "Generate and preview beats in your browser — no sign-up",
+  "Download up to 60 seconds as MP3",
+  "Commercial license: release on Spotify, TikTok, YouTube and every DSP",
+  "No per-track fees, ever",
+  "Regenerate freely — no stated cap on renders",
+  "No saved projects",
+];
+const PRO_FEATURES = [
+  "Everything in Free, plus:",
+  "WAV and separate stem tracks",
+  "Beats up to 3 minutes",
+  "5 style variants per render",
+  "20 saved projects",
+  "Same commercial streaming license",
+];
+const STUDIO_FEATURES = [
+  "Everything in Pro, plus:",
+  "Beats up to 5 minutes",
+  "10 style variants per render",
+  "Clean and drum-heavy mixdowns of the same beat",
+  "100 saved projects",
+];
+
+function renderSection(s: PageSection, faqNodes: React.ReactNode, t: ReturnType<typeof uiStringsFor>) {
+  if (s.id === "faq") {
+    return (
+      <Section key={s.id} id={s.id} title={s.title} lead={s.body} band>
+        {faqNodes}
+      </Section>
+    );
+  }
+  if (s.id === "plans") {
+    // The cards themselves are the section's proof; their feature lists carry
+    // the same facts the copy states, so the bullets are not printed twice.
+    return (
+      <Section key={s.id} id={s.id} title={s.title}>
+        <p>{s.body}</p>
+        <PricingTiers
+          strings={t}
+          freeFeatures={FREE_FEATURES}
+          proFeatures={PRO_FEATURES}
+          studioFeatures={STUDIO_FEATURES}
+        />
+      </Section>
+    );
+  }
+  return (
+    <Section key={s.id} id={s.id} title={s.title} band={s.id === "trust"}>
+      {s.body ? <p>{s.body}</p> : null}
+      {s.table ? <Table table={s.table} /> : null}
+    </Section>
+  );
+}
+
+export default function PricingPage({ content, config, route }: NativeRouteProps) {
   const t = uiStringsFor(config.language ?? "en");
-  const updated = "2026-12-05";
-  // Feature lists come from the approved copy's plans section items: their
-  // features arrays (short card bullets); a section written as a semicolon
-  // list still works through the body split. Titles carry prices, so the
-  // match is by name prefix, not the whole title.
-  const plans = content.sections.find((s) => s.id === "plans");
-  const pick = (title: string) => {
-    const item = plans?.items?.find((i) => i.title.startsWith(title));
-    if (!item) return [];
-    return item.features?.length
-      ? item.features
-      : item.body.split("; ").map((s) => s.replace(/\.$/, ""));
-  };
-  const body = {
-    ...content,
-    sections: content.sections.filter((s) => s.id !== plans?.id),
-  };
+  const faqNodes = content.faq?.length ? (
+    <dl className="ss-faq">
+      {content.faq.map((f) => (
+        <div key={f.question} className="ss-faq-item">
+          <dt>{f.question}</dt>
+          <dd>{f.answer}</dd>
+        </div>
+      ))}
+    </dl>
+  ) : null;
   return (
     <>
       <a className="skip" href="#main">
         {t.headerSkip}
       </a>
-      <SiteHeader config={config} path="/pricing/" />
+      <SiteHeader config={config} path={route.path} />
       <main id="main">
-        <section className="doc-hero" aria-labelledby="page-h1">
-          <div className="wrap">
-            <h1 id="page-h1">{content.h1}</h1>
-            <p className="lede">
-              <CopyText text={content.heroText} />
-            </p>
-          </div>
-        </section>
-        <section className="ss-section" id={plans?.id} aria-labelledby="plans-h">
-          <div className="wrap">
-            <h2 id="plans-h">{plans?.title}</h2>
-            <PricingTiers
-              strings={t}
-              freeFeatures={pick("Free")}
-              proFeatures={pick("Pro")}
-              studioFeatures={pick("Studio")}
-            />
-            <p className="page-updated">
-              <time dateTime={updated}>{t.updatedLabel} {updated}</time>
-            </p>
-          </div>
-        </section>
-        <PageBody content={body} />
+        <Section level={1} title={content.h1} lead={content.heroText} />
+        {content.sections.map((s) => renderSection(s, faqNodes, t))}
       </main>
       <SiteFooter config={config} />
     </>

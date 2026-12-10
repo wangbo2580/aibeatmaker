@@ -24,10 +24,8 @@ const primary = {
   generateWorking: "Building your beat…",
   trustLine: "Runs in your browser · no sign-up · free 60-second MP3",
   bayInitial: "Your beat lands here. Set the three controls and press Generate.",
-  paidLine: "Pro, $9 a month, adds 3-minute beats, WAV + stems, 5 variants and saved projects.",
   bayWorking: "Building your kick pattern…",
   bayReady: "Your beat is ready — press play.",
-  downloadQueued: "Your MP3 downloads the moment the beat is ready.",
   stageDrums: "Laying the drums",
   stageBass: "Wiring the bass",
   stageKeys: "Shading the keys",
@@ -51,7 +49,6 @@ const primary = {
   waveLabel: "Waveform of your beat",
   headerSkip: "Skip to the beat maker",
   footerSkim: "Beats are generated on your own device and never uploaded.",
-  footerAttribution: "Made with ShipSite.ai",
   contactStatusSending: "Sending…",
   contactStatusOk: "Thanks — your message is stored and we will reply by email.",
   contactStatusBad: "Fill in both fields: your email and a message.",
@@ -73,6 +70,8 @@ const primary = {
   closingCta: "Open the beat maker",
   contactIntro: "Send us a message",
   updatedLabel: "Last updated",
+  headerCta: "Make a beat",
+  menu: "Menu",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
