@@ -99,6 +99,11 @@ export function PageBody({ content }: { content: PageContent }): ReactNode {
                 </div>
               </>
             ) : null}
+            {section.cta ? (
+              <a className="generate closing-cta" href={section.cta.href}>
+                {section.cta.label}
+              </a>
+            ) : null}
             {section.id === "faq" && content.faq ? (
               <div className="faq">
                 {content.faq.map((item) => (

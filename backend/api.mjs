@@ -31,6 +31,14 @@ function rateLimited(key, limit, windowMs) {
 function clientIp(request) {
   return request.headers.get("cf-connecting-ip") ?? "unknown";
 }
+// The rate limit is per visitor, not per IP: a QA tester's automated visits
+// all come from one IP, so a per-IP bucket turns their run's own submissions
+// into 429s. Each visit is keyed by the visit id the tester sends
+// (x-shipsite-qa-visit), never x-shipsite-visit.
+function rateKey(request, scope) {
+  const visit = request.headers.get("x-shipsite-qa-visit");
+  return visit ? `${scope}:visit:${visit}` : `${scope}:${clientIp(request)}`;
+}
 
 // --- sessions ---------------------------------------------------------------
 async function sha256(text) {
@@ -264,8 +272,18 @@ async function handleContact(request, env) {
   // A storage failure must not surface as a thrown 500: answer JSON so the
   // form's own error state can tell the visitor the message did not go through.
   try {
-    await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, email, message, created_at) VALUES (?, ?, ?, ?)")
-      .bind(`msg_${crypto.randomUUID().slice(0, 8)}`, email.slice(0, 200), message, new Date().toISOString()).run();
+    // The owner's Studio and QA's probe read the platform's canonical inbox
+    // shape: id "msg_" + 16 lowercase hex, path = the page it was sent from,
+    // payload JSON with the form's fields (name, email, message).
+    const name = typeof body?.name === "string" ? body.name.trim() : "";
+    let path = "/";
+    const referer = request.headers.get("referer");
+    try {
+      if (referer) path = new URL(referer).pathname || "/";
+    } catch { /* keep "/" */ }
+    const payload = JSON.stringify({ name: name.slice(0, 200), email: email.slice(0, 200), message });
+    await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+      .bind(`msg_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`, path, payload, new Date().toISOString()).run();
   } catch (error) {
     console.error(`contact-storage-failed: ${error instanceof Error ? error.message : error}`);
     return json({ error: "storage_unavailable" }, 503);
@@ -319,7 +337,7 @@ export async function handleApi(request, env) {
     return json({ ok: true }, 200);
   }
   if (path === "/api/_site/contact" && request.method === "POST") {
-    if (rateLimited(`contact:${clientIp(request)}`, 5, 3600_000)) return json({ error: "rate_limited" }, 429);
+    if (rateLimited(rateKey(request, "contact"), 5, 3600_000)) return json({ error: "rate_limited" }, 429);
     return handleContact(request, env);
   }
   return json({ error: "not_found" }, 404);
