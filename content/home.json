@@ -54,14 +54,14 @@
         },
         {
           "title": "Lo-Fi Hip-Hop",
-          "body": "Soft, dusty drums around 80 BPM with a relaxed swing — the classic beat to write to in the evening."
+          "body": "Soft, dusty drums around 80 BPM with a relaxed swing — the classic beat to write to in the evening, a loop-and-sample style [Britannica's hip-hop overview](https://www.britannica.com/art/hip-hop) traces to the genre's producer roots."
         }
       ]
     },
     {
       "id": "limitations",
       "title": "What this ai beat maker does and does not do",
-      "body": "Honest limits, so you know exactly what you get before you build a song on it.",
+      "body": "Honest limits, so you know exactly what aibeatmaker gives you before you build a song on it.",
       "items": [
         {
           "title": "Original and royalty-free",
@@ -81,7 +81,7 @@
     {
       "id": "bpm",
       "title": "BPM ranges that work",
-      "body": "The tempo ranges each style is built around. Set any BPM you like; these are the pockets that sound most natural.",
+      "body": "The tempo ranges each style is built around. Set any BPM you like; aibeatmaker renders every value in between, and these are the pockets that sound most natural.",
       "table": {
         "caption": "Typical tempo per style",
         "columns": [
@@ -141,7 +141,7 @@
     {
       "id": "uses",
       "title": "What you can do with a free beat",
-      "body": "Artists use these beats at different points of writing a record. All of them work with the same free download.",
+      "body": "Artists use aibeatmaker beats at different points of writing a record — sketching, demoing, finding a flow. All of them work with the same free download.",
       "items": [
         {
           "title": "Freestyle practice",

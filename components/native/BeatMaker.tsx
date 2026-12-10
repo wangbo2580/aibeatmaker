@@ -245,6 +245,9 @@ export default function BeatMaker({ strings }: { strings: UiStrings }) {
   const [result, setResult] = useState<BeatResult | null>(null);
   const [playing, setPlaying] = useState(false);
   const [activeStep, setActiveStep] = useState(-1);
+  // The "More options" fold: its demo chips and trust line mount only while
+  // open, so the first screen keeps its few core decisions (finding 1).
+  const [moreOpen, setMoreOpen] = useState(false);
   const [position, setPosition] = useState(0);
   const [encoding, setEncoding] = useState(false);
   const [mp3Url, setMp3Url] = useState<string | null>(null);
@@ -512,8 +515,14 @@ export default function BeatMaker({ strings }: { strings: UiStrings }) {
         >
           {working ? t.generateWorking : t.generate}
         </button>
-        <details className="moreopts">
+        <details
+          className="moreopts"
+          open={moreOpen}
+          onToggle={(e) => setMoreOpen(e.currentTarget.open)}
+        >
           <summary>{t.moreOptions}</summary>
+          {moreOpen && (
+            <>
           <p className="trust">{t.trustLine}</p>
           <p className="examples">
             <span>{t.examplesLabel}</span>
@@ -530,6 +539,8 @@ export default function BeatMaker({ strings }: { strings: UiStrings }) {
               {t.chipDrill}
             </button>
           </p>
+            </>
+          )}
         </details>
       </form>
 
