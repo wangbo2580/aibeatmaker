@@ -44,6 +44,7 @@ const primary = {
   errorRender: "Something went wrong building this beat. Try again.",
   errorEncode: "The MP3 could not be encoded. Try again.",
   examplesLabel: "Hear a style in one click:",
+  moreOptions: "More options",
   chipTrap: "Trap 140 dark",
   chipHouse: "House 124 energetic",
   chipLofi: "Lo-Fi 80 chill",

@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Three inputs decide the beat. Everything after that is one click.",
+      "body": "Three inputs decide the beat. Aibeatmaker composes every pattern around them, and everything after that is one click.",
       "steps": [
         {
           "title": "Pick style, BPM and mood",
@@ -46,11 +46,11 @@
         },
         {
           "title": "Drill",
-          "body": "Sparse drums and sliding 808s at a driving 140–150 BPM, the pocket UK and New York drill flows are written on."
+          "body": "Sparse drums and sliding 808s at a driving 140–150 BPM, the pocket UK and New York drill flows are written on. [Wikipedia's drill article](https://en.wikipedia.org/wiki/Drill_music) traces how that pocket traveled from Chicago to London to New York."
         },
         {
           "title": "House",
-          "body": "Four-on-the-floor kick, driving bass and bright chords at 120–128 BPM for hooks, choruses and dance cuts."
+          "body": "Four-on-the-floor kick, driving bass and bright chords at 120–128 BPM — the range [Wikipedia's house music article](https://en.wikipedia.org/wiki/House_music) describes — for hooks, choruses and dance cuts."
         },
         {
           "title": "Lo-Fi Hip-Hop",
@@ -65,7 +65,7 @@
       "items": [
         {
           "title": "Original and royalty-free",
-          "body": "No sample pack is replayed: every pattern is composed for your settings, so no third-party copyright claim comes with the file."
+          "body": "No sample pack is replayed: Aibeatmaker composes every pattern for your settings, so no third-party copyright claim comes with the file."
         },
         {
           "title": "Rules-based, not a cloud model",
@@ -164,7 +164,7 @@
     {
       "id": "from-beat-to-release",
       "title": "From beat to release",
-      "body": "From an empty page to a released track, the beat takes minutes. The rest is your part.",
+      "body": "From an empty page to a released track, the beat takes minutes. Aibeatmaker handles the beat; the rest is your part.",
       "steps": [
         {
           "title": "Generate your beat",
@@ -183,6 +183,15 @@
           "body": "Release the finished song on Spotify, Apple Music or anywhere else. The commercial license that came with the download covers it."
         }
       ]
+    },
+    {
+      "id": "closing",
+      "title": "Ready to make a beat?",
+      "body": "Set a style, set the tempo and press generate — the MP3 is yours to keep, and it costs nothing.",
+      "cta": {
+        "label": "Generate a beat",
+        "href": "#beat-maker-tool"
+      }
     }
   ],
   "faq": [

@@ -512,22 +512,25 @@ export default function BeatMaker({ strings }: { strings: UiStrings }) {
         >
           {working ? t.generateWorking : t.generate}
         </button>
-        <p className="trust">{t.trustLine}</p>
-        <p className="examples">
-          <span>{t.examplesLabel}</span>
-          <button type="button" className="chipbtn" onClick={() => void generate("trap", "dark", 140)}>
-            {t.chipTrap}
-          </button>
-          <button type="button" className="chipbtn" onClick={() => void generate("house", "energetic", 124)}>
-            {t.chipHouse}
-          </button>
-          <button type="button" className="chipbtn" onClick={() => void generate("lofi", "chill", 80)}>
-            {t.chipLofi}
-          </button>
-          <button type="button" className="chipbtn" onClick={() => void generate("drill", "dark", 145)}>
-            {t.chipDrill}
-          </button>
-        </p>
+        <details className="moreopts">
+          <summary>{t.moreOptions}</summary>
+          <p className="trust">{t.trustLine}</p>
+          <p className="examples">
+            <span>{t.examplesLabel}</span>
+            <button type="button" className="chipbtn" onClick={() => void generate("trap", "dark", 140)}>
+              {t.chipTrap}
+            </button>
+            <button type="button" className="chipbtn" onClick={() => void generate("house", "energetic", 124)}>
+              {t.chipHouse}
+            </button>
+            <button type="button" className="chipbtn" onClick={() => void generate("lofi", "chill", 80)}>
+              {t.chipLofi}
+            </button>
+            <button type="button" className="chipbtn" onClick={() => void generate("drill", "dark", 145)}>
+              {t.chipDrill}
+            </button>
+          </p>
+        </details>
       </form>
 
       <div className="bay" data-tool-output="" aria-live="polite">
