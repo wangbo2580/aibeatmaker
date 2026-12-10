@@ -343,6 +343,7 @@ export default function BeatMaker({ strings }: { strings: UiStrings }) {
   const generate = useCallback(
     async (nextStyle = style, nextMood = mood, nextBpm = bpm) => {
       stopPlayback();
+      queuedPlayRef.current = false;
       offsetRef.current = 0;
       setPosition(0);
       setActiveStep(-1);
@@ -381,8 +382,9 @@ export default function BeatMaker({ strings }: { strings: UiStrings }) {
     [style, mood, bpm, t, stopPlayback],
   );
 
-  // A download asked for before the beat exists is honored the moment the
-  // render lands, so the control is live in every tool state.
+  // A play asked for while the beat builds is honored the moment the render
+  // lands, so the control answers in every tool state.
+  const queuedPlayRef = useRef(false);
   const queuedDownloadRef = useRef(false);
   const download = useCallback(async () => {
     if (!result) {
@@ -427,6 +429,14 @@ export default function BeatMaker({ strings }: { strings: UiStrings }) {
       setEncoding(false);
     }
   }, [result, encoding, mp3Url, t]);
+
+  // Deliver a play that was asked for while the beat was still building.
+  useEffect(() => {
+    if (phase === "done" && result && queuedPlayRef.current) {
+      queuedPlayRef.current = false;
+      void play();
+    }
+  }, [phase, result, play]);
 
   // Deliver a download that was asked for while the beat was still building.
   useEffect(() => {
@@ -580,11 +590,18 @@ export default function BeatMaker({ strings }: { strings: UiStrings }) {
             className="play"
             data-play={playing ? "pause" : "play"}
             aria-label={playing ? t.pauseAria : t.playAria}
-            disabled={!ready}
+            aria-disabled={!ready}
             onClick={() => {
-              if (!ready) return;
-              if (playing) pause();
-              else void play();
+              if (playing) {
+                pause();
+                return;
+              }
+              if (!ready) {
+                queuedPlayRef.current = true;
+                setStatus(t.playQueued);
+                return;
+              }
+              void play();
             }}
           >
             {playing ? t.pause : t.play}

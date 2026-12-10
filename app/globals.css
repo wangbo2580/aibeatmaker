@@ -322,6 +322,7 @@ a {
 .generate {
   width: 100%;
   min-height: 56px;
+  cursor: pointer;
   border: 0;
   border-radius: var(--radius-small);
   background: var(--accent);
@@ -526,18 +527,22 @@ a {
   transform: translateY(1px);
 }
 
-/* Not ready yet: same shape, dimmed, inert — never a different control. */
-.play:disabled {
+/* Not ready yet: same shape, dimmed, still clickable — a press before the
+   beat exists is queued and answered the moment the render lands. */
+.play:disabled,
+.play[aria-disabled="true"] {
   background: var(--surface-2, #1b4648);
   color: var(--text-quiet, #9ed3bb);
   cursor: default;
 }
 
-.play:disabled:hover {
+.play:disabled:hover,
+.play[aria-disabled="true"]:hover {
   background: var(--surface-2, #1b4648);
 }
 
-.play:disabled:active {
+.play:disabled:active,
+.play[aria-disabled="true"]:active {
   transform: none;
 }
 

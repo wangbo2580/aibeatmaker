@@ -28,6 +28,7 @@ const primary = {
   bayWorking: "Building your kick pattern…",
   bayReady: "Your beat is ready — press play.",
   downloadQueued: "Your MP3 downloads the moment the beat is ready.",
+  playQueued: "Your beat starts playing the moment it is ready.",
   stageDrums: "Laying the drums",
   stageBass: "Wiring the bass",
   stageKeys: "Shading the keys",
