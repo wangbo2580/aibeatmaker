@@ -1143,6 +1143,22 @@ a {
   transition: background 200ms ease, transform 80ms ease;
 }
 
+/* Paid tiers are not open for billing yet: the "Coming soon" note is a
+   dashed, muted paragraph so it never reads as a button (P6). */
+.tier-soon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 16px;
+  padding: 0 22px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-small);
+  color: var(--muted);
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
 .tier-cta:hover {
   background: var(--accent-deep);
   border-color: var(--accent-deep);
@@ -1286,3 +1302,9 @@ a {
     justify-content: center;
   }
 }
+
+/* /contact/ hero photo (approved copy: contact-desk.png) */
+.contact-photo { margin: 0 auto 32px; max-width: 520px; }
+.contact-photo img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.contact-photo figcaption { margin-top: 8px; font-size: 0.8rem; text-align: center; color: #555b66; }
+.contact-photo figcaption a { color: inherit; }

@@ -69,6 +69,7 @@ const primary = {
   ctaPro: "Get Pro",
   ctaStudio: "Get Studio",
   priceTermsLine: "US dollars. Cancel anytime.",
+  comingSoon: "Coming soon",
   closingTitle: "Ready to make a beat?",
   closingBody: "The beat maker is free, runs in your browser and needs no sign-up.",
   closingCta: "Open the beat maker",

@@ -1,6 +1,6 @@
 {
-  "title": "Pricing & Plans – Aibeatmaker — AI Beat Maker Pricing",
-  "description": "AI beat maker pricing at Aibeatmaker: make beats free, no sign-up. Pro $9/month (WAV, stems, saved projects) and Studio $19/month are coming soon.",
+  "title": "Aibeatmaker Pricing — Free MP3s, Pro from $9/mo",
+  "description": "Aibeatmaker pricing: generate and download MP3s free, or go Pro from $9/mo for WAV downloads, stems, 3-minute beats and saved projects. Paid plans are coming soon.",
   "h1": "Aibeatmaker pricing",
   "heroText": "Aibeatmaker is free to use: make a beat in your browser, download the MP3 and release it commercially without paying anything. The paid plans are for artists who mix: WAV files, separate stems, longer beats, several takes per render and saved projects. Pick a plan below; every price is in US dollars and you can cancel anytime.",
   "ctas": [
@@ -19,7 +19,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Two paid tiers, each with a yearly option that works out about 17% cheaper than paying monthly. Everything the plans add is about depth and keeping your work: the free tier already carries the commercial license.",
+      "body": "Two paid tiers, each with a yearly option that works out about 17% cheaper than paying monthly. Everything the plans add is about depth and keeping your work: the free tier already carries the commercial license. Both paid plans are coming soon — the figures below are what they will cost when they open; until then the free tier is the whole product, with no sign-up.",
       "items": [
         {
           "title": "Free – $0",
@@ -193,7 +193,7 @@
       "items": [
         {
           "title": "Recommended: Pro",
-          "body": "Pro is $9 a month. The comparable plans cost more: [Suno](https://suno.com/pricing)'s entry plan is $10 a month (read 2026-12-05) and [SOUNDRAW](https://soundraw.io/pricing)'s comparable plan is $16.99 a month (read 2026-12-05), and both gate WAV and stem exports behind their higher tiers."
+          "body": "Pro is $9 a month, and the comparable plans cost more than that: [Suno](https://suno.com/pricing)'s entry plan and [SOUNDRAW](https://soundraw.io/pricing)'s comparable plan both run higher (checked 2026-12-05) and gate WAV and stem exports behind their higher tiers."
         }
       ]
     },

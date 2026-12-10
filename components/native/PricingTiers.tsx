@@ -5,8 +5,8 @@ import type { UiStrings } from "@/lib/ui-strings";
 
 // The pricing tiers with the monthly/annual toggle. One set of tiers is in
 // the DOM; the toggle switches the prices and notes in place, so no sentence
-// appears twice on the page. Paid tiers carry no checkout link — their call
-// to action goes to /contact/.
+// appears twice on the page. Paid tiers show a "Coming soon" note, never a
+// checkout link — billing is not open yet, and the free tier needs no account.
 export default function PricingTiers({
   strings,
   freeFeatures,
@@ -75,7 +75,7 @@ export default function PricingTiers({
               <li key={f}>{f}</li>
             ))}
           </ul>
-          <a className="tier-cta" href="/contact/">{strings.ctaPro}</a>
+          <p className="tier-soon">{strings.comingSoon}</p>
           <p className="tier-terms">{strings.priceTermsLine}</p>
         </div>
 
@@ -90,7 +90,7 @@ export default function PricingTiers({
               <li key={f}>{f}</li>
             ))}
           </ul>
-          <a className="tier-cta" href="/contact/">{strings.ctaStudio}</a>
+          <p className="tier-soon">{strings.comingSoon}</p>
           <p className="tier-terms">Prices in US dollars. Cancel anytime.</p>
         </div>
       </div>
