@@ -47,8 +47,8 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Pricing & Plans – Aibeatmaker — AI Beat Maker Pricing",
-      "description": "AI beat maker pricing at Aibeatmaker: make beats free, or go Pro at $9/month for WAV, stems and saved projects. Studio $19/month. Cancel anytime.",
+      "title": "AI Beat Maker Pricing — Free MP3s, Pro from $9/mo",
+      "description": "AI beat maker pricing: Aibeatmaker is free to generate and download MP3s, or go Pro from $9/mo for WAV downloads, stems, 3-minute beats and saved projects. Paid plans are coming soon.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
