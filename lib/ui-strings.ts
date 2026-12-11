@@ -76,6 +76,7 @@ const primary = {
   closingCta: "Open the beat maker",
   contactIntro: "Send us a message",
   updatedLabel: "Last updated",
+  faqHeading: "Frequently asked questions",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

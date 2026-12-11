@@ -195,6 +195,17 @@
       "navLabel": "Licensing",
       "lastModified": "2026-12-09",
       "canonical": "/license/"
+    },
+    {
+      "path": "/beat-styles/",
+      "contentKey": "beat-styles",
+      "role": "guide",
+      "title": "Beat Styles: BPM, Sound & How to Pick One for Your Song",
+      "description": "New to putting beats to songs? Compare trap, drill, house and lo-fi beat styles by BPM, sound and use — then bring each style into the free generator.",
+      "index": true,
+      "navLabel": "Beat Styles",
+      "lastModified": "2026-12-11",
+      "canonical": "/beat-styles/"
     }
   ],
   "nav": [
@@ -209,6 +220,10 @@
     {
       "label": "Licensing",
       "href": "/license/"
+    },
+    {
+      "label": "Beat Styles",
+      "href": "/beat-styles/"
     }
   ],
   "navGroups": [],

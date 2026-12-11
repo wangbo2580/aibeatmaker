@@ -41,6 +41,14 @@ export default function LicensePage({ content, config }: { content: PageContent;
             </div>
           </section>
           <PageBody content={content} />
+          <section className="ss-section" aria-label="Related pages">
+            <div className="wrap">
+              <p className="sec-body">
+                Related pages:{" "}
+                <Link href="/beat-styles/">Beat Styles for Songs — Trap, Drill, House and Lo-Fi</Link>.
+              </p>
+            </div>
+          </section>
           <section className="ss-section" aria-label={t.updatedLabel}>
             <div className="wrap">
               <p className="page-updated">

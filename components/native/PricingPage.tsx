@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import type { PageContent, SiteConfig } from "@/lib/content";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { PageBody, CopyText } from "@/components/native/PageBody";
@@ -53,6 +55,14 @@ export default function PricingPage({ content, config }: { content: PageContent;
           </div>
         </section>
         <PageBody content={body} />
+        <section className="ss-section" aria-label="Related pages">
+          <div className="wrap">
+            <p className="sec-body">
+              Related pages:{" "}
+              <Link href="/beat-styles/">Beat Styles for Songs — Trap, Drill, House and Lo-Fi</Link>.
+            </p>
+          </div>
+        </section>
       </main>
       <SiteFooter config={config} />
     </>

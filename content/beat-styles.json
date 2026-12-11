@@ -1,0 +1,88 @@
+{
+  "title": "Beat Styles: BPM, Sound & How to Pick One for Your Song",
+  "description": "New to putting beats to songs? Compare trap, drill, house and lo-fi beat styles by BPM, sound and use — then bring each style into the free generator.",
+  "h1": "Beat Styles for Songs: Trap, Drill, House and Lo-Fi",
+  "heroText": "You have written the words, but before you have heard a single beat, you are asked to pick a style — and style names alone tell you nothing about whether the sound will carry your song. This page gives you a 30-second listen-first method instead: read what each beat style actually sounds like, at what speed, and who it suits, then hear it for yourself in the generator before you commit. No producer vocabulary required.",
+  "ctas": [
+    {
+      "label": "Try a style in the generator",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "listen-first-method",
+      "title": "The 30-second listen-first method",
+      "body": "Do not pick a style by name — pick it by ear, in under half a minute. The method: read one style below, open the generator on [the home page](/), set that style's ready-made combo (it is listed at the end of this page), hit generate, and rap or hum your verse over the first playback loop. If your flow lands on the drums without you forcing it, the style fits. If you are rushing or dragging to keep up, try the next style. Four styles, four short listens, one decision — and you have heard every candidate before choosing."
+    },
+    {
+      "id": "trap",
+      "title": "Trap beat: rolling hats and sliding 808s",
+      "body": "Trap is the busiest of the four styles: hi-hats rolling in fast, stuttering patterns, and an 808 bass that slides between notes instead of stepping. It runs hard and fast around 140 BPM, which gives it a driving, urgent feel. Suit it to confident rap verses with dense syllables — the rolling hats leave room for a fast flow, and the sliding bass gives punchlines weight. If your verses are wordy and you want them to sound aggressive or high-energy, start here."
+    },
+    {
+      "id": "drill",
+      "title": "Drill beat: sparse drums in a darker pocket",
+      "body": "Drill shares trap's sliding 808s but strips almost everything else away: fewer drum hits, more space between them, and the UK/NY pocket of 140–150 BPM. The emptiness is the point — it makes the beat feel colder and tenser, and it hands your vocals the spotlight. Use drill when your song is darker or more confrontational: menace without clutter, delivery that sits half-spoken in the gaps. If trap feels too crowded for what your lyrics are saying, drill is the thinner version of the same pressure."
+    },
+    {
+      "id": "house",
+      "title": "House beat: four-on-the-floor for choruses and dancing",
+      "body": "House runs a straight kick on every beat — four-on-the-floor — at 120–128 BPM, with the rhythm built for movement rather than rap cadences. It is the style to reach for when the song needs a chorus that lifts or a track people can dance to: singing works over it far more naturally than a fast rap flow, and the steady kick gives a hook something to land on. If your song is sung rather than rapped, or its job is energy on a dancefloor, house is the fit."
+    },
+    {
+      "id": "lofi",
+      "title": "Lo-fi hip hop beat: the evening writing bed",
+      "body": "Lo-fi hip hop sits around 80 BPM — roughly half the speed of trap — with a soft, laid-back swing that stays out of the way. It is a writing bed more than a performance track: ideal for laid-back vocals, reflective lyrics, and sessions where you are still finding the words. Many artists draft their verses over a lofi beat precisely because it never fights them for attention, then switch the finished song to a faster style once the writing is done."
+    },
+    {
+      "id": "bpm-table",
+      "title": "Match your vocals to a style",
+      "body": "The shortest version of everything above: find how your song is delivered, and read across.",
+      "items": [
+        {
+          "title": "Fast, dense rap flow",
+          "body": "Trap beat, around 140 BPM — rolling hi-hats and sliding 808s carry an aggressive, high-energy verse."
+        },
+        {
+          "title": "Dark, half-spoken delivery",
+          "body": "Drill beat, 140–150 BPM — sparse drums leave your vocals alone in a colder, emptier pocket."
+        },
+        {
+          "title": "Sung hooks, chorus energy, dance tracks",
+          "body": "House beat, 120–128 BPM — four-on-the-floor kick built for movement and a lifting chorus."
+        },
+        {
+          "title": "Laid-back vocals, evening writing sessions",
+          "body": "Lo-fi hip hop beat, around 80 BPM — a soft bed that stays behind your voice."
+        }
+      ]
+    },
+    {
+      "id": "into-the-generator",
+      "title": "Take a style into the generator in three steps",
+      "body": "Once the 30-second test points at a style, turning it into a finished beat takes three moves on [the generator page](/). Every style has a ready-made starting combo so you never begin from a blank form:",
+      "items": [
+        {
+          "title": "Step 1 — Set the ready-made combo",
+          "body": "Trap: style Trap, 140 BPM, mood Dark. Drill: style Drill, 145 BPM, mood Cold. House: style House, 124 BPM, mood Euphoric. Lo-fi: style Lo-Fi Hip-Hop, 80 BPM, mood Chill. Set those three controls and nothing else."
+        },
+        {
+          "title": "Step 2 — Generate and run the listen test again",
+          "body": "Generate, and put your verse over the first playback. If the fit is not right, change only one thing — the mood, or nudge the BPM a few notches within the style's range — and regenerate. Free takes are unlimited, so this loop costs you nothing."
+        },
+        {
+          "title": "Step 3 — Export when the fit is right",
+          "body": "The free export gives you 60 seconds of audio with the commercial license attached — enough for a full short-format song or an edit — and streaming release is included on the free tier. If your song runs longer than 60 seconds, Pro extends the export to 180 seconds; the [plans page](/pricing/) shows where the two tiers part ways."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I switch styles and regenerate the same song's beat?",
+      "answer": "Yes — and it is the normal way to work. Nothing about your song is locked to the style you tried first: change the style control, hit generate, and the same verse gets a new rhythmic home. Artists often write over lo-fi and release over trap or drill, as the lofi section above describes. The only limit is the export length of your tier — 60 seconds free, 180 on Pro — not how many times you switch."
+    }
+  ]
+}
